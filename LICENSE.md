@@ -1,6 +1,6 @@
 # Licences
 
-Two licences cover this repository, by file.
+Three licences cover this repository, by file.
 
 ## Text: CC BY-ND 4.0
 
@@ -10,6 +10,11 @@ under the Creative Commons Attribution-NoDerivatives 4.0 International licence.
 They may be copied, redistributed and attached to an agreement in full, by
 anyone, for any purpose, including commercially, provided they are unaltered
 and attributed. Legal code: https://creativecommons.org/licenses/by-nd/4.0/legalcode
+
+## Model text: CC0 1.0
+
+`sqcd1-delivery-record-schedule/`, its README included, is dedicated to the public domain under
+CC0 1.0 Universal. Legal code: https://creativecommons.org/publicdomain/zero/1.0/legalcode
 
 ## Machine-readable parts: MIT
 

@@ -1,0 +1,2 @@
+Model text · CC0 1.0
+Each Utilisation identified in Schedule [X] is conditional on the Borrower delivering the customer acceptance certificate and an evidence schedule under SQCD-1 [version and digest] or an equivalent format approved by [authorised party], from which the designated reviewer can reproduce the reported quantity.
