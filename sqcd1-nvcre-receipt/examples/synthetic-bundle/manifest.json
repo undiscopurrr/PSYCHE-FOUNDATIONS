@@ -1,0 +1,37 @@
+{
+  "formatVersion": 1,
+  "fileCount": 4,
+  "files": [
+    {
+      "path": "components/syn-cert-1-compute-cutlass-gemm-wf0.ndjson",
+      "sha256": "c78c0ba72be7742b4e5b9ea1931b412b3565d4c7f40a3744676d69a45e1fdb73",
+      "bytes": 6192
+    },
+    {
+      "path": "results.json",
+      "sha256": "85277d1682bc3d6fb6316fda856503e9858891ec8e75384fa51b264072f78015",
+      "bytes": 1182
+    },
+    {
+      "path": "schema/component-row.schema.json",
+      "sha256": "789beccaa495c35bba8df68a57bdf923932b68d21ecaa1a708ad12e8d76e45e8",
+      "bytes": 584
+    },
+    {
+      "path": "truncation.json",
+      "sha256": "34c5e03f3b664051fd27259a2d27bfdf290c92422d8daa11fe745f338d42a103",
+      "bytes": 46
+    }
+  ],
+  "components": [
+    {
+      "scope": "syn-cert-1",
+      "domain": "compute",
+      "variant": "cutlass-gemm",
+      "path": "components/syn-cert-1-compute-cutlass-gemm-wf0.ndjson",
+      "shardCount": 1,
+      "rowCount": 48,
+      "final": true
+    }
+  ]
+}

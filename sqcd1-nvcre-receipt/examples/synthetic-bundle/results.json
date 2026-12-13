@@ -1,0 +1,60 @@
+{
+  "name": "syn-cert-1",
+  "platform": "onprem",
+  "gpu": "SYNTHETIC",
+  "totalNodes": 4,
+  "categories": [
+    {
+      "domain": "compute",
+      "variant": "cutlass-gemm",
+      "status": "Succeeded"
+    },
+    {
+      "domain": "communication",
+      "variant": "nccl-all-reduce",
+      "status": "Succeeded",
+      "groupBandwidth": [
+        {
+          "groupName": "group-0",
+          "nodes": [
+            "syn-node-01",
+            "syn-node-02",
+            "syn-node-03",
+            "syn-node-04"
+          ],
+          "busBW": "412.37 GB/s",
+          "belowMin": false,
+          "failed": false
+        }
+      ]
+    }
+  ],
+  "failedNodes": [],
+  "result": "PASSED",
+  "nodeResults": [
+    {
+      "name": "syn-node-01",
+      "group": "group-0",
+      "rack": "SYN-R07",
+      "status": "Passed"
+    },
+    {
+      "name": "syn-node-02",
+      "group": "group-0",
+      "rack": "SYN-R07",
+      "status": "Passed"
+    },
+    {
+      "name": "syn-node-03",
+      "group": "group-0",
+      "rack": "SYN-R07",
+      "status": "Passed"
+    },
+    {
+      "name": "syn-node-04",
+      "group": "group-0",
+      "rack": "SYN-R07",
+      "status": "Passed"
+    }
+  ]
+}

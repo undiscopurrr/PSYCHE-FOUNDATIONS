@@ -274,11 +274,15 @@ comprises:
 | `sqcd1-vectors/` | conformance vectors and a digest manifest |
 | `sqcd1-registry/` | the seven canonical period functions Annex 2.1 indexes, as `metric_registry_entry` objects, and a digest manifest |
 | `sqcd1-delivery-record-schedule/` | the Delivery Record Schedule, model text v0.1, and a drawing-condition clause, under CC0 1.0 |
-| `LICENSE.md` | CC BY-ND 4.0 for the standard's text, the brief and the paper; MIT for `sqcd1-schemas/`, `sqcd1-vectors/`, `sqcd1-registry/` and Annex 1's Filing Plan form; CC0 1.0 for `sqcd1-delivery-record-schedule/` |
+| `LICENSE.md` | CC BY-ND 4.0 for the standard's text, the brief and the paper; MIT for `sqcd1-schemas/`, `sqcd1-vectors/`, `sqcd1-registry/`, `sqcd1-nvcre-receipt/` and Annex 1's Filing Plan form; CC0 1.0 for `sqcd1-delivery-record-schedule/` |
 
 Version 1.1 remains here as issued, with its errata record and digest manifests, in
 [`versions/1.1/`](versions/1.1/), and Version 1.0 likewise in
 [`versions/1.0/`](versions/1.0/).
+
+Beside the deposit, `sqcd1-nvcre-receipt/` holds a converter under the MIT licence. It reads the
+result bundle NVIDIA's Cluster Readiness Engine writes, applies acceptance terms the parties fixed
+before the test, and writes an evidence receipt under the `evidence_receipt` schema above.
 
 ---
 

@@ -1,0 +1,40 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "node",
+    "componentID",
+    "index",
+    "name",
+    "value"
+  ],
+  "properties": {
+    "node": {
+      "type": "string"
+    },
+    "componentID": {
+      "type": "string"
+    },
+    "index": {
+      "type": "integer"
+    },
+    "name": {
+      "type": "string"
+    },
+    "value": {
+      "type": "number"
+    },
+    "unit": {
+      "type": "string"
+    },
+    "sample": {
+      "type": "integer"
+    },
+    "timestamp": {
+      "type": "string"
+    },
+    "outcome": {
+      "type": "string"
+    }
+  }
+}

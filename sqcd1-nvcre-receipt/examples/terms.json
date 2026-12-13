@@ -1,0 +1,47 @@
+{
+  "terms_format": "psyche.nvcre-acceptance-terms/1",
+  "terms_id": "SYN-T-1",
+  "agreement_clause": "Synthetic Order 1, acceptance test clause",
+  "subject_id": "SYN-R07",
+  "nodes": [
+    "syn-node-01",
+    "syn-node-02",
+    "syn-node-03",
+    "syn-node-04"
+  ],
+  "gpus_per_node": 4,
+  "minimum_gpus": 16,
+  "accept_results": [
+    "PASSED"
+  ],
+  "required_categories": [
+    {
+      "domain": "compute",
+      "variant": "cutlass-gemm"
+    },
+    {
+      "domain": "communication",
+      "variant": "nccl-all-reduce"
+    }
+  ],
+  "component_floors": [
+    {
+      "domain": "compute",
+      "variant": "cutlass-gemm",
+      "name": "achievedTFLOPS",
+      "unit": "TFLOPS",
+      "statistic": "min",
+      "floor_micro": 1400000000
+    }
+  ],
+  "group_busbw_floors": [
+    {
+      "domain": "communication",
+      "variant": "nccl-all-reduce",
+      "floor_micro": 400000000
+    }
+  ],
+  "require_final": true,
+  "max_truncated_rows": 0,
+  "allow_provisional": false
+}
