@@ -1,0 +1,40 @@
+{
+  "terms_format": "psyche.fleetint-inventory-terms/1",
+  "terms_id": "TERMS-FLEET-001",
+  "agreement_clause": "Schedule 2, clause 4.1 (delivered inventory)",
+  "subject_id": "delivery-group-a",
+  "signing_key_spki_sha256": "sha256:f4a9c2eb9a25b2464e9df6074456d4a677a7d8021857d28c686a6494b017a012",
+  "columns": {
+    "node_id": "Node UUID",
+    "gpu_type": "GPU Type",
+    "gpu_count": "GPU Count",
+    "serial_numbers": "Serial Numbers",
+    "attestation": "Attestation",
+    "firmware_check": "Firmware Check",
+    "enrolled_at": "Enrolled At",
+    "removed_at": "Removed At"
+  },
+  "list_separator": ";",
+  "nodes": [
+    "node-001",
+    "node-002",
+    "node-003",
+    "node-004"
+  ],
+  "gpu_type": "NVIDIA-H100-80GB-HBM3",
+  "gpus_per_node": 8,
+  "minimum_gpus": 32,
+  "accept_attestation": [
+    "Full Attestation",
+    "Verified"
+  ],
+  "pending_attestation": [
+    "Pending"
+  ],
+  "accept_firmware_check": [
+    "Passed"
+  ],
+  "enrolled_by": "2026-12-01T00:00:00Z",
+  "active_through": "2026-12-31T23:59:59Z",
+  "expected_serials": {}
+}

@@ -18,9 +18,10 @@ CC0 1.0 Universal. Legal code: https://creativecommons.org/publicdomain/zero/1.0
 
 ## Machine-readable parts: MIT
 
-`sqcd1-schemas/`, `sqcd1-vectors/`, `sqcd1-registry/`, `sqcd1-nvcre-receipt/` and
-the Filing Plan form of SQCD-1 Annex 1 are published under the MIT licence below,
-so that an implementer may lift them into code and modify them.
+`sqcd1-schemas/`, `sqcd1-vectors/`, `sqcd1-registry/`, `sqcd1-nvcre-receipt/`,
+`sqcd1-fleetint-receipt/` and the Filing Plan form of SQCD-1 Annex 1 are published
+under the MIT licence below, so that an implementer may lift them into code and
+modify them.
 
 MIT License
 
