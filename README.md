@@ -233,14 +233,9 @@ and where the two disagree the standard governs.
 The full contract-to-archive pipeline is implemented and runs end to end, in
 Python with a browser client. §6.12 of the paper counts the tests that hold each
 stated property, and the invariant harness exits non-zero on any violation, so a
-release can be gated on it. The system is not production-hardened and is not
-deployed anywhere. §10.1 of the paper states where the evaluated build departs
-from the release specification.
-
-It is ready today for exactly one thing, and that one asks nothing of anybody's
-infrastructure: taking a dispute that has already closed and reconstructing it
-from the material the two parties exchanged at the time. Every case the system
-has been tested against so far was generated. It has not yet seen a real one.
+release can be gated on it. Engineering for the first hosted release complete,
+Oct 28. §10.1 of the paper states where the evaluated build departs from the
+release specification.
 
 ## What is not in this repository
 
@@ -248,15 +243,12 @@ The implementation is private for now. The semantics it implements are not. The
 paper states the invariants of §5.3, the model of §6 and the design of §7 in
 enough detail to reimplement from, and §11 records where they are incomplete.
 
-## Looking for
+## Engage
 
-We are looking for one design partner: a compute seller with a service-credit
-dispute that has already closed. Send the SLA clause, the telemetry, whatever
-the customer sent, and how it ended. Two weeks later you get back a
-reconstruction: what the evidence supports, and where the chain broke. Nothing
-is deployed and nothing touches production.
-
-We are also looking for one technical cofounder.
+Scopes and fees are at [psyche-0.com/engage.html](https://psyche-0.com/engage.html).
+A pilot covers three months on one contract and one delivery group it names: three
+closed months rebuilt from archived evidence, or three live months recorded on
+PSYCHE and signed by both parties.
 
 ## Where this version lives
 
