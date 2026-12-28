@@ -1,0 +1,24 @@
+{
+  "recorded_on": "2026-12-27",
+  "profile": "compute-delivery-warranty/2",
+  "worlds": {
+    "A": {
+      "filings_sha256": "sha256:d0b39d37bea2be9fc469440b795096fec3037f12f88181f954966428b6df4c68",
+      "sigma_input_digest": "sha256:3d51c8a30c9793afc1fdb0a76d9c58a523d6224c27269881b6782f371b041ca9",
+      "result": "claim-supported",
+      "reason_code": "SIGMA.SUPPORTED"
+    },
+    "B": {
+      "filings_sha256": "sha256:d0b39d37bea2be9fc469440b795096fec3037f12f88181f954966428b6df4c68",
+      "sigma_input_digest": "sha256:3d51c8a30c9793afc1fdb0a76d9c58a523d6224c27269881b6782f371b041ca9",
+      "result": "claim-supported",
+      "reason_code": "SIGMA.SUPPORTED"
+    },
+    "C": {
+      "filings_sha256": "sha256:d78da5bf4eaf698a74e720763bf7153f5b0b5fd69173fb594da68f42f143d016",
+      "sigma_input_digest": "sha256:da7aa01b8136159befa98db8beebd9928d211c9b32ec1ec5d09c406f3026890d",
+      "result": "requires-review",
+      "reason_code": "XER.DIVERGENCE"
+    }
+  }
+}
