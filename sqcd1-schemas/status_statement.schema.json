@@ -1,0 +1,72 @@
+{
+  "$id": "urn:psyche:schema:status_statement:1.0.0",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "One party's signed statement of what the agreement makes of an Acceptance Record's terminal state. It never changes the state.",
+  "properties": {
+    "asserts": {
+      "enum": [
+        "deemed accepted",
+        "not accepted"
+      ]
+    },
+    "clause": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "facts": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "fact": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "filing_digest": {
+            "pattern": "^sha256:[0-9a-f]{64}$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "fact",
+          "filing_digest"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "facts_not_shown": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "grant_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "notice_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "party_ref": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "statement_id": {
+      "minLength": 1,
+      "type": "string"
+    }
+  },
+  "required": [
+    "statement_id",
+    "notice_id",
+    "party_ref",
+    "asserts",
+    "facts",
+    "facts_not_shown"
+  ],
+  "title": "Status Statement (SQCD-1 M8.1)",
+  "type": "object"
+}

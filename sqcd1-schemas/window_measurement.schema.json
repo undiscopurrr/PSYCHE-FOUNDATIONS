@@ -1,0 +1,155 @@
+{
+  "$id": "urn:psyche:schema:window_measurement:1.0.0",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "One Filing Party's readings of one covered Layer on one Measured Subject, interval by interval, run-length encoded: c conforming, n non-conforming, - no reading.",
+  "properties": {
+    "accuracy": {
+      "description": "B5: the clock's stated accuracy.",
+      "minLength": 1,
+      "type": "string"
+    },
+    "aggregation": {
+      "description": "B6: any aggregation applied before filing and its function, or none.",
+      "minLength": 1,
+      "type": "string"
+    },
+    "clock": {
+      "description": "B5: the clock source.",
+      "minLength": 1,
+      "type": "string"
+    },
+    "instrument": {
+      "description": "B4: the instrument or other source read.",
+      "minLength": 1,
+      "type": "string"
+    },
+    "interval_seconds": {
+      "description": "B2: the interval the series was recorded at.",
+      "minimum": 1,
+      "type": "integer"
+    },
+    "layer": {
+      "enum": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5",
+        "L6",
+        "L7"
+      ]
+    },
+    "measurement_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "obligation_clause": {
+      "description": "B1: the obligation this series measures.",
+      "minLength": 1,
+      "type": "string"
+    },
+    "party_ref": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "power_limits": {
+      "description": "B7.4: at L3, where the Grade Class values power_limit, the limit in force on each accelerator of the Measured Subject, from starts_at, as runs of [watts, intervals]; - where none was read.",
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "accelerator_id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "watts": {
+            "items": {
+              "items": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "-"
+                    ]
+                  },
+                  {
+                    "minimum": 0,
+                    "type": "integer"
+                  }
+                ]
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        "required": [
+          "accelerator_id",
+          "watts"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "readings": {
+      "description": "From starts_at, runs of [result, intervals]: c conforming, n non-conforming, - no reading. At L3 the result leaves the power limit to power_limits.",
+      "items": {
+        "items": {
+          "anyOf": [
+            {
+              "enum": [
+                "c",
+                "n",
+                "-"
+              ]
+            },
+            {
+              "minimum": 1,
+              "type": "integer"
+            }
+          ]
+        },
+        "maxItems": 2,
+        "minItems": 2,
+        "type": "array"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "source_class": {
+      "description": "D2.",
+      "enum": [
+        "provider-side",
+        "customer-side",
+        "hardware-attested",
+        "third-party-operated"
+      ]
+    },
+    "starts_at": {
+      "type": "integer"
+    },
+    "subject_id": {
+      "minLength": 1,
+      "type": "string"
+    }
+  },
+  "required": [
+    "accuracy",
+    "aggregation",
+    "clock",
+    "instrument",
+    "interval_seconds",
+    "layer",
+    "measurement_id",
+    "obligation_clause",
+    "party_ref",
+    "readings",
+    "source_class",
+    "starts_at",
+    "subject_id"
+  ],
+  "title": "Window Measurement (SQCD-1 B)",
+  "type": "object"
+}

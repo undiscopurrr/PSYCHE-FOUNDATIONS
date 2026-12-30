@@ -1,0 +1,44 @@
+{
+  "$id": "urn:psyche:schema:filing:1.0.0",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "One signed filing as its log holds it, or a receipt for one. Its leaf is its canonical bytes, and a receipt names the filing by their digest.",
+  "properties": {
+    "body": {
+      "type": "object"
+    },
+    "filer_ref": {
+      "description": "D1: the party that files it.",
+      "minLength": 1,
+      "type": "string"
+    },
+    "kind": {
+      "description": "The schema its body is held to.",
+      "minLength": 1,
+      "type": "string"
+    },
+    "log_id": {
+      "description": "The log the filing belongs to.",
+      "minLength": 1,
+      "type": "string"
+    },
+    "signature": {
+      "description": "D4: ed25519 over the canonical bytes of every other field, under the filer's key.",
+      "minLength": 1,
+      "type": "string"
+    },
+    "signed_at": {
+      "description": "E1: the signing time as claimed, in Unix seconds.",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "body",
+    "filer_ref",
+    "kind",
+    "log_id",
+    "signature"
+  ],
+  "title": "Filing (SQCD-1 D, E)",
+  "type": "object"
+}

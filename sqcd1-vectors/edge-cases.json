@@ -1,5 +1,5 @@
 {
-  "sqcd1_vectors_version": "1.2",
+  "sqcd1_vectors_version": "1.3",
   "note": "Cases a conforming implementation must distinguish. Each states the input and the only conforming outcome.",
   "cases": [
     {
@@ -211,6 +211,69 @@
       "input": "a Profile selecting MT-05 and naming no reference party; both Filing Parties' Period Figures 99.5 % at W+5",
       "expect": "the Profile is armed; concordance under H3, and the equal value 99.5 % carries forward",
       "must_not": "the Profile refused for want of a reference party, or a Divergence Event filed"
+    },
+    {
+      "id": "EV-32",
+      "clause": "A9.4 / A9.2 SB-01",
+      "input": "under SB-01 the provider names by W+2 an interval on which it delivered another Grade Class listed under G2 of its Filing Plan; every covered Layer reads conforming",
+      "expect": "the interval is non-conforming in both Period Figures",
+      "must_not": "the interval counted as delivered because every Layer was healthy"
+    },
+    {
+      "id": "EV-33",
+      "clause": "A9.4 / B8.5",
+      "input": "SB-03 on memory_bandwidth, contracted 4.8 TB/s; the provider names by W+2 a class at 4.7 TB/s that row 11 of the Profile does not list, for an interval in which a reading of 4.7 TB/s ran",
+      "expect": "the interval is non-conforming in both Period Figures, and no adjustment factor applies",
+      "must_not": "the reading held to the class named after the fact, or the naming ignored and the interval counted as delivered"
+    },
+    {
+      "id": "EV-34",
+      "clause": "A9.5",
+      "input": "the Profile names the driver's product name as the source of model, met by the output \"NVIDIA H200\"; the customer files another output of that source, read on N-05 at 14:05",
+      "expect": "the interval that holds 14:05 is the customer's non-conforming reading of N-05 at every covered Layer, and no other interval changes",
+      "must_not": "the whole Window non-conforming on one output, or the output ignored"
+    },
+    {
+      "id": "EV-35",
+      "clause": "A9.5",
+      "input": "the Profile states none for region; the customer files an output of the provider's interface that shows another region",
+      "expect": "the output stays in the record and changes no interval",
+      "must_not": "an interval non-conforming on a field for which the Profile states none"
+    },
+    {
+      "id": "EV-36",
+      "clause": "4.4.1",
+      "input": "eight Measured Subjects; the customer reads memory_bandwidth on N-01 alone, on the 12th, non-conforming",
+      "expect": "the record lists N-01 with the 12th and non-conforming, and none for the field on the other seven subjects",
+      "must_not": "one date given for the field"
+    },
+    {
+      "id": "EV-37",
+      "clause": "K2 / I.1",
+      "input": "the provider files its measurements and a declared gap on the day after the Window closes; the customer files on W+2",
+      "expect": "the log operator gives neither party the other's filings until a log head is published at the end of the day W+2 or in the hour after",
+      "must_not": "the customer shown the provider's declared gap before it files"
+    },
+    {
+      "id": "EV-38",
+      "clause": "D3 / H3",
+      "input": "both Filing Plans name one probe for L6, and the Divergence is below the materiality threshold",
+      "expect": "the record states concordance and, beside it, that the instrument at L6 is common; the figure is unchanged",
+      "must_not": "concordance alone, or the figure refused"
+    },
+    {
+      "id": "EV-39",
+      "clause": "E3 / I.1",
+      "input": "a first measurement received by the log operator at 23:50 on W+2 with a receipt; the next head, at 00:20, includes both",
+      "expect": "the measurement counts as filed on W+2",
+      "must_not": "the measurement marked late under J2"
+    },
+    {
+      "id": "EV-40",
+      "clause": "K5",
+      "input": "a provider's filing whose sample interval departs from its Filing Plan, undeclared, by the fault of a collector the provider hired; a lender with an access grant relied on the filing and knew of the departure",
+      "expect": "the provider may not rely on a contrary fact against the lender",
+      "must_not": "the provider released because another firm made the mistake"
     }
   ],
   "retired": [

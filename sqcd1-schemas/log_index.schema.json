@@ -1,0 +1,72 @@
+{
+  "$id": "urn:psyche:schema:log_index:1.0.0",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "The log operator's index of the filings one log holds as of one head, given to a grantee on request (SQCD-1 K3).",
+  "properties": {
+    "as_of": {
+      "type": "integer"
+    },
+    "entries": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "filer_ref": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "kind": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "leaf_index": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "under_the_grant": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "leaf_index",
+          "kind",
+          "filer_ref",
+          "under_the_grant"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "fabric_ref": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "log_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "root_hash": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "signature": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "tree_size": {
+      "minimum": 1,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "log_id",
+    "tree_size",
+    "root_hash",
+    "as_of",
+    "fabric_ref",
+    "signature",
+    "entries"
+  ],
+  "title": "Log Index (SQCD-1 K3)",
+  "type": "object"
+}

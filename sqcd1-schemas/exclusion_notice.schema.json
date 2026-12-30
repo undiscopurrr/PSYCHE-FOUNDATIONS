@@ -1,0 +1,64 @@
+{
+  "$id": "urn:psyche:schema:exclusion_notice:1.0.0",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "An exclusion of the Profile invoked for intervals of named subjects, with the evidence it requires.",
+  "properties": {
+    "evidence_digest": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "evidence_type": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "exclusion_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "interval": {
+      "additionalProperties": false,
+      "properties": {
+        "end": {
+          "type": "integer"
+        },
+        "start": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "end",
+        "start"
+      ],
+      "type": "object"
+    },
+    "notice_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "party_ref": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "subject_ids": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "evidence_digest",
+    "evidence_type",
+    "exclusion_id",
+    "interval",
+    "notice_id",
+    "party_ref",
+    "subject_ids"
+  ],
+  "title": "Exclusion Notice (SQCD-1 A4)",
+  "type": "object"
+}

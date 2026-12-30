@@ -3,6 +3,113 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "additionalProperties": false,
   "properties": {
+    "acceptance_criterion": {
+      "additionalProperties": false,
+      "properties": {
+        "confirmed": {
+          "enum": [
+            "met",
+            "not met"
+          ]
+        },
+        "criterion_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "ended_at": {
+          "type": "integer"
+        },
+        "of_receipt_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "on_part": {
+          "type": "boolean"
+        },
+        "part": {
+          "enum": [
+            "reading",
+            "third_reading",
+            "determination",
+            "exclusion"
+          ]
+        },
+        "reading_micro": {
+          "type": "integer"
+        },
+        "rests_on": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "results_not_filed": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "ended_at": {
+                "type": "integer"
+              },
+              "on_part": {
+                "type": "boolean"
+              },
+              "result": {
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "result",
+              "ended_at"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "runs_completed": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "runs_ended_at": {
+          "items": {
+            "type": "integer"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "test": {
+          "additionalProperties": false,
+          "properties": {
+            "duration_seconds": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "parameters": {
+              "type": "object"
+            },
+            "tool": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "version": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "tool",
+            "version",
+            "parameters",
+            "duration_seconds"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "criterion_id",
+        "part",
+        "ended_at"
+      ],
+      "type": "object"
+    },
     "captured_at": {
       "type": "string"
     },
@@ -48,6 +155,88 @@
     "grade_class_field": {
       "type": "string"
     },
+    "match": {
+      "additionalProperties": false,
+      "description": "What a reading under MP-06 or MP-07 states (7.0.5): the match result; for MP-06 the baseline by its digest and the class each run returned; for MP-07 the two sets, or their commitments where K4 withholds them, the probes discarded, the position found and each decoy's result.",
+      "properties": {
+        "baseline_digest": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "classes": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "decoy_set": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "decoy_set_digest": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "decoys": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "decoy": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "rejected": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "decoy",
+              "rejected"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "discarded_probes": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "landmark_set": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "landmark_set_digest": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "matched": {
+          "type": "boolean"
+        },
+        "position": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "matched"
+      ],
+      "type": "object"
+    },
+    "measured_subject": {
+      "description": "The Measured Subject an Annex 7 reading was taken on (SQCD-1 B8.5). Under one, runs_micro and median_micro are in millionths of the unit A8 gives the field.",
+      "minLength": 1,
+      "type": "string"
+    },
     "median_micro": {
       "type": "integer"
     },
@@ -56,6 +245,23 @@
     },
     "procedure_id": {
       "type": "string"
+    },
+    "ran": {
+      "additionalProperties": false,
+      "description": "From the start of the first run to the end of the last.",
+      "properties": {
+        "end": {
+          "type": "integer"
+        },
+        "start": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "end",
+        "start"
+      ],
+      "type": "object"
     },
     "raw_evidence_digest": {
       "type": "string"
@@ -80,20 +286,29 @@
     },
     "source_system_id": {
       "type": "string"
+    },
+    "with_subjects": {
+      "description": "MP-03: the other Measured Subjects held at the same time (7.1.2).",
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array"
     }
   },
   "required": [
-    "evidence_receipt_id",
+    "captured_at",
     "case_id",
     "claim_ref",
+    "evidence_receipt_id",
     "evidence_type",
-    "source_system_id",
+    "normalized_evidence_digest",
+    "raw_evidence_digest",
+    "redaction_applied",
     "source_identity_ref",
     "source_signature_ref",
-    "redaction_applied",
-    "raw_evidence_digest",
-    "normalized_evidence_digest",
-    "captured_at"
+    "source_system_id"
   ],
   "title": "Evidence Receipt (Cases Spec §6)",
   "type": "object"

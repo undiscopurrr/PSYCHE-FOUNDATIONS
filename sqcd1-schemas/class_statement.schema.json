@@ -1,0 +1,49 @@
+{
+  "$id": "urn:psyche:schema:class_statement:1.0.0",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "The provider's statement of the Grade Class delivered on intervals of one Measured Subject. The last by W+2 counts.",
+  "properties": {
+    "class_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "interval": {
+      "additionalProperties": false,
+      "properties": {
+        "end": {
+          "type": "integer"
+        },
+        "start": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "end",
+        "start"
+      ],
+      "type": "object"
+    },
+    "party_ref": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "statement_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "subject_id": {
+      "minLength": 1,
+      "type": "string"
+    }
+  },
+  "required": [
+    "class_id",
+    "interval",
+    "party_ref",
+    "statement_id",
+    "subject_id"
+  ],
+  "title": "Class Statement (SQCD-1 A9.4)",
+  "type": "object"
+}

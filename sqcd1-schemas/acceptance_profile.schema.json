@@ -1,0 +1,537 @@
+{
+  "$id": "urn:psyche:schema:acceptance_profile:1.0.0",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "The terms one agreement fixes for the acceptance of its subjects, committed under the A10 digest before a subject's first Readiness Notice (SQCD-1 M2, M10, Annex 8.4). Row 12 is computed over this document, and row 27 is F3's own rule: neither has a field.",
+  "properties": {
+    "acceptance_period": {
+      "additionalProperties": false,
+      "properties": {
+        "counted_as": {
+          "enum": [
+            "business",
+            "calendar"
+          ]
+        },
+        "counts_opening_day": {
+          "type": "boolean"
+        },
+        "days": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "waits_for": {
+          "additionalProperties": false,
+          "properties": {
+            "document": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "filed_by_ref": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "opens_after_business_days": {
+              "description": "Row 40: 0 is \"none\", for a document the provider files. Left out, the number is not stated and the Profile cannot be armed.",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "document",
+            "filed_by_ref"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "days",
+        "counted_as",
+        "counts_opening_day"
+      ],
+      "type": "object"
+    },
+    "added_fields": {
+      "items": {
+        "enum": [
+          "die_identity",
+          "coarse_geographic_position"
+        ]
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "attestation_topology": {
+      "type": "object"
+    },
+    "calendar": {
+      "additionalProperties": false,
+      "properties": {
+        "day_ends_at": {
+          "pattern": "^(([01][0-9]|2[0-3]):[0-5][0-9]|24:00)$",
+          "type": "string"
+        },
+        "holidays": {
+          "items": {
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "time_zone": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "time_zone",
+        "day_ends_at",
+        "holidays"
+      ],
+      "type": "object"
+    },
+    "contract_ref": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "criteria": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "clause": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "confirmation": {
+            "additionalProperties": false,
+            "properties": {
+              "rests_on": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "states": {
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "states",
+              "rests_on"
+            ],
+            "type": "object"
+          },
+          "conformity": {
+            "additionalProperties": false,
+            "description": "Row 20, for a criterion whose test is an Annex 7 procedure: the V1 field, the form of Annex 2.8 and, for CD-02 and CD-03, its band in thousandths of the expanded uncertainty.",
+            "properties": {
+              "band_milli_u": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "field": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "form": {
+                "enum": [
+                  "CD-01",
+                  "CD-02",
+                  "CD-03"
+                ]
+              }
+            },
+            "required": [
+              "field",
+              "form"
+            ],
+            "type": "object"
+          },
+          "criterion_id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "equal_meets": {
+            "type": "boolean"
+          },
+          "excluded_when": {
+            "additionalProperties": false,
+            "properties": {
+              "condition": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "shown_by": {
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "condition",
+              "shown_by"
+            ],
+            "type": "object"
+          },
+          "figure": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "floor_micro": {
+            "type": "integer"
+          },
+          "kind": {
+            "enum": [
+              "measured",
+              "confirmed"
+            ]
+          },
+          "one_reading": {
+            "enum": [
+              "counts",
+              "unread"
+            ]
+          },
+          "read_by": {
+            "enum": [
+              "provider",
+              "customer",
+              "both",
+              "third_party"
+            ]
+          },
+          "run_covers": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "test": {
+            "additionalProperties": false,
+            "properties": {
+              "duration_seconds": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "parameters": {
+                "type": "object"
+              },
+              "runs": {
+                "minimum": 1,
+                "type": "integer"
+              },
+              "span_seconds": {
+                "minimum": 1,
+                "type": "integer"
+              },
+              "tool": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "version": {
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "tool",
+              "version",
+              "parameters",
+              "duration_seconds",
+              "runs"
+            ],
+            "type": "object"
+          },
+          "third_party_ref": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "unit": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "criterion_id",
+          "clause",
+          "kind",
+          "read_by"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "customer_ref": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "declared_departures": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "divergence": {
+      "additionalProperties": false,
+      "properties": {
+        "form": {
+          "enum": [
+            "DR-01",
+            "DR-03",
+            "DR-04",
+            "DR-05",
+            "DR-06"
+          ]
+        },
+        "given_business_days": {
+          "description": "Row 42: 0 is \"none\".",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "named_refs": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "paid_on": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "form"
+      ],
+      "type": "object"
+    },
+    "evidence_classes": {
+      "type": "object"
+    },
+    "expiry": {
+      "additionalProperties": false,
+      "properties": {
+        "amount": {
+          "additionalProperties": false,
+          "properties": {
+            "currency": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "minor_units": {
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "minor_units",
+            "currency"
+          ],
+          "type": "object"
+        },
+        "form": {
+          "enum": [
+            "EX-01",
+            "EX-04"
+          ]
+        }
+      },
+      "required": [
+        "form"
+      ],
+      "type": "object"
+    },
+    "grade_class": {
+      "type": "object"
+    },
+    "head_publication": {
+      "additionalProperties": false,
+      "description": "Row 28: the least number of heads the log operator publishes in a day, one of them at the day's end, and its gossip obligation.",
+      "properties": {
+        "gossip": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "heads_per_day": {
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "heads_per_day",
+        "gossip"
+      ],
+      "type": "object"
+    },
+    "log_operator_ref": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "obligation_clause": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "profile_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "provider_ref": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "quorum": {
+      "minimum": 1,
+      "type": "integer"
+    },
+    "retention_months": {
+      "minimum": 36,
+      "type": "integer"
+    },
+    "standard": {
+      "additionalProperties": false,
+      "properties": {
+        "digest": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "version": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "version",
+        "digest"
+      ],
+      "type": "object"
+    },
+    "status_clauses": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "status_spans": {
+      "additionalProperties": false,
+      "properties": {
+        "answer_business_days": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "first_business_days": {
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "first_business_days",
+        "answer_business_days"
+      ],
+      "type": "object"
+    },
+    "subject": {
+      "additionalProperties": false,
+      "properties": {
+        "covers": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "grain": {
+          "enum": [
+            "rack",
+            "server",
+            "group"
+          ]
+        },
+        "identified_by": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "grain",
+        "identified_by"
+      ],
+      "type": "object"
+    },
+    "value_at_risk": {
+      "additionalProperties": false,
+      "properties": {
+        "currency": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "minor_units": {
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "minor_units",
+        "currency"
+      ],
+      "type": "object"
+    },
+    "withheld": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "commitment": {
+            "pattern": "^sha256:[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "holder_ref": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "term": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "term",
+          "commitment",
+          "holder_ref"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "profile_id",
+    "standard",
+    "contract_ref",
+    "obligation_clause",
+    "provider_ref",
+    "customer_ref",
+    "log_operator_ref",
+    "head_publication",
+    "subject",
+    "grade_class",
+    "evidence_classes",
+    "added_fields",
+    "attestation_topology",
+    "criteria",
+    "acceptance_period",
+    "calendar",
+    "divergence",
+    "expiry",
+    "status_clauses",
+    "quorum",
+    "value_at_risk",
+    "retention_months",
+    "declared_departures",
+    "withheld"
+  ],
+  "title": "Profile for an Acceptance Record (SQCD-1 Annex 8.4)",
+  "type": "object"
+}

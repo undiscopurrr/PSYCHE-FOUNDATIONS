@@ -1,0 +1,735 @@
+{
+  "sqcd1_vectors_version": "1.3",
+  "annex": "9",
+  "note": "Cases on Section M, E3 and 4.7.1. Each states an input, the only conforming outcome, the clause it tests and what a conforming implementation MUST NOT return. Where a case and its clause disagree the clause governs, under 9.1.",
+  "cases": [
+    {
+      "id": "AV-01",
+      "clause": "M3",
+      "input": "a criterion both parties read; each party's last reading meets the floor",
+      "expect": "the outcome is met",
+      "must_not": "left open until the customer decides"
+    },
+    {
+      "id": "AV-02",
+      "clause": "M3",
+      "input": "a criterion the list assigns to the provider; the provider's reading meets the floor, and a reading the customer files on its own does not",
+      "expect": "the outcome is met, and the customer's reading stays in the record",
+      "must_not": "divergent"
+    },
+    {
+      "id": "AV-03",
+      "clause": "M3",
+      "input": "a criterion both parties were to read; the customer's reading misses the floor and the provider files neither a reading nor a gap; one reading counts",
+      "expect": "the outcome is not met, marked unilateral, with the provider's evidence fault stated",
+      "must_not": "unread, or met for want of the provider's reading"
+    },
+    {
+      "id": "AV-04",
+      "clause": "M3",
+      "input": "a criterion no party named to read it has read by the cut-off",
+      "expect": "the outcome is unread",
+      "must_not": "met, or left out of the record"
+    },
+    {
+      "id": "AV-05",
+      "clause": "M3",
+      "input": "one party's two readings of a criterion, the earlier test missing the floor and the later one meeting it, both filed by the cut-off",
+      "expect": "the later reading is that party's reading, and both stay in the record",
+      "must_not": "the earlier reading removed"
+    },
+    {
+      "id": "AV-06",
+      "clause": "M3",
+      "input": "one party's two readings of a criterion that state the same latest end time and fall on both sides of the floor",
+      "expect": "that party counts as having filed no reading of the criterion",
+      "must_not": "the reading that favours the party taken, or the earlier test"
+    },
+    {
+      "id": "AV-07",
+      "clause": "M3",
+      "input": "a criterion a third party was named to read; the third party files nothing, and both parties file readings that meet the floor",
+      "expect": "the outcome is unread, and the record says the third party filed no reading",
+      "must_not": "met"
+    },
+    {
+      "id": "AV-08",
+      "clause": "M6",
+      "input": "readings of 806 and 771 against a floor of 800, with DR-06 selected",
+      "expect": "the criterion stays divergent, and the customer decides on a record that states both readings",
+      "must_not": "met on the provider's reading, or an average of the two"
+    },
+    {
+      "id": "AV-09",
+      "clause": "M6",
+      "input": "readings of 806 and 771 against a floor of 800, DR-03 selected, and a third reading of 774, tested after the criterion diverged and filed by the cut-off",
+      "expect": "the mean of 771 and 774 is 772.5, and the outcome is not met",
+      "must_not": "the mean of all three"
+    },
+    {
+      "id": "AV-10",
+      "clause": "M6",
+      "input": "readings of 790, 800 and 810 under DR-03 against a floor of 800 that an equal reading meets",
+      "expect": "the three are equally spaced, their mean is 800, and the outcome is met",
+      "must_not": "the mean of one pair"
+    },
+    {
+      "id": "AV-11",
+      "clause": "M6",
+      "input": "a divergent criterion under DR-03, with none given after the review deadline; the third reading is filed after it",
+      "expect": "the third reading decides nothing, and the criterion stays divergent",
+      "must_not": "the late reading decides it"
+    },
+    {
+      "id": "AV-12",
+      "clause": "M6",
+      "input": "a Profile for an Acceptance Record selecting DR-02",
+      "expect": "refused at arming",
+      "must_not": "armed"
+    },
+    {
+      "id": "AV-13",
+      "clause": "M6",
+      "input": "a Profile for an Acceptance Record selecting DR-03 that states neither how many business days a criterion still divergent at the deadline is given nor that it is given none",
+      "expect": "refused at arming",
+      "must_not": "armed with none taken to be given"
+    },
+    {
+      "id": "AV-14",
+      "clause": "M6",
+      "input": "a Profile for an Acceptance Record that names a referee under DR-04 and does not say on what basis the referee is paid",
+      "expect": "refused at arming, under 2.7.3",
+      "must_not": "armed, because row 41 names the referee"
+    },
+    {
+      "id": "AV-15",
+      "clause": "M7",
+      "input": "a Profile for an Acceptance Record selecting EX-03",
+      "expect": "refused at arming",
+      "must_not": "armed"
+    },
+    {
+      "id": "AV-16",
+      "clause": "M2",
+      "input": "a criteria list committed after the subject's first Readiness Notice is filed",
+      "expect": "the Profile does not govern that subject",
+      "must_not": "the list applied to it"
+    },
+    {
+      "id": "AV-17",
+      "clause": "M5",
+      "input": "a Readiness Notice filed on Tuesday 2027-03-02, seven business days, the opening day not counted, no holiday",
+      "expect": "the review deadline is 2027-03-11",
+      "must_not": "2027-03-10"
+    },
+    {
+      "id": "AV-18",
+      "clause": "M5",
+      "input": "a Readiness Notice filed on Friday 2027-03-12, five calendar days, the opening day not counted",
+      "expect": "the review deadline is 2027-03-17",
+      "must_not": "2027-03-19, which counts business days"
+    },
+    {
+      "id": "AV-19",
+      "clause": "M6",
+      "input": "a notice filed on 2027-03-02, seven business days, the opening day not counted, three business days given to a criterion still divergent at the deadline; one becomes divergent on 2027-03-04, and a third reading decides it on 2027-03-10",
+      "expect": "the review deadline is 2027-03-11, at whose end no criterion is divergent",
+      "must_not": "a later day, for a divergence already settled"
+    },
+    {
+      "id": "AV-20",
+      "clause": "M6",
+      "input": "the same, with the third reading filed on 2027-03-12",
+      "expect": "the review deadline is 2027-03-16, three business days after 2027-03-11, and the third reading decides the criterion",
+      "must_not": "the third reading refused as filed after 2027-03-11, or the deadline moved again for each day the divergence lasts"
+    },
+    {
+      "id": "AV-21",
+      "clause": "M5",
+      "input": "a period that waits for a validation report the provider files, \"none\" stated for the days, the report not yet filed and no Decision on file",
+      "expect": "no review deadline exists and the Case stays open",
+      "must_not": "expired"
+    },
+    {
+      "id": "AV-22",
+      "clause": "M7",
+      "input": "every criterion met, and no Decision by the review deadline",
+      "expect": "the Case ends expired",
+      "must_not": "accepted"
+    },
+    {
+      "id": "AV-23",
+      "clause": "M7",
+      "input": "an accept signed outside its grant, and nothing else by the review deadline",
+      "expect": "the Case ends expired",
+      "must_not": "accepted"
+    },
+    {
+      "id": "AV-24",
+      "clause": "M5",
+      "input": "a reject filed without a rejection schedule while one criterion is not met",
+      "expect": "the Case ends rejected, and the record marks the criterion as unnamed",
+      "must_not": "the reject treated as never filed"
+    },
+    {
+      "id": "AV-25",
+      "clause": "M8.2",
+      "input": "an expired Case; the provider's Status Statement asserts deemed accepted under a listed clause, and the customer's time ends without an answer",
+      "expect": "the state is expired, the Contract Status is deemed accepted and unanswered, and the record is closed",
+      "must_not": "the state changed to accepted"
+    },
+    {
+      "id": "AV-26",
+      "clause": "M8.2",
+      "input": "the same, with the customer's answer in time asserting not accepted",
+      "expect": "the Contract Status is contested, and the record is closed",
+      "must_not": "deemed accepted"
+    },
+    {
+      "id": "AV-27",
+      "clause": "M8.3",
+      "input": "the same, on a day when the customer still has time and has filed no answer",
+      "expect": "the Contract Status is deemed accepted, and the record is neither closed nor marked unanswered",
+      "must_not": "closed"
+    },
+    {
+      "id": "AV-28",
+      "clause": "M8.3",
+      "input": "an expired Case under a Profile whose row 43 is \"none\"",
+      "expect": "no Contract Status is stated, and the record closes when the Case ends",
+      "must_not": "deemed accepted on the provider's word"
+    },
+    {
+      "id": "AV-29",
+      "clause": "M8.2",
+      "input": "a rejected Case; the provider's Status Statement asserts deemed accepted, on the ground that the clause does not recognise the rejection",
+      "expect": "the Contract Status is contested, and the state stays rejected",
+      "must_not": "deemed accepted"
+    },
+    {
+      "id": "AV-30",
+      "clause": "M4",
+      "input": "a further Readiness Notice for a subject whose earlier record carries the Contract Status deemed accepted",
+      "expect": "the notice opens no Case and is no round",
+      "must_not": "a second round opened"
+    },
+    {
+      "id": "AV-31",
+      "clause": "M4",
+      "input": "a Readiness Notice for racks A and C; it lists an earlier Case of racks A and B under the same clause, which ended accepted",
+      "expect": "the notice opens no Case, and a reader of this record alone sees why",
+      "must_not": "a second acceptance that counts rack A again"
+    },
+    {
+      "id": "AV-32",
+      "clause": "M4",
+      "input": "a further Readiness Notice for a subject whose earlier Case ended expired and on whose record the customer asserts not accepted",
+      "expect": "the notice opens the next round",
+      "must_not": "the notice held up until a span ends"
+    },
+    {
+      "id": "AV-33",
+      "clause": "M4",
+      "input": "a further Readiness Notice filed two days after a reject, with no Status Statement on the earlier record",
+      "expect": "the earlier record closes with the Contract Status not accepted, and the notice opens round 2",
+      "must_not": "the notice refused until the span for a first statement ends"
+    },
+    {
+      "id": "AV-34",
+      "clause": "4.7.1",
+      "input": "a Profile whose row 32 lists a departure under which a Case nobody answers counts as accepted",
+      "expect": "records under the Profile are described as made under SQCD-1 as modified",
+      "must_not": "described as conforming, because the departure was declared"
+    },
+    {
+      "id": "AV-35",
+      "clause": "M3",
+      "input": "a criterion both parties were to read, whose entry says a single reading leaves it unread; the provider's reading meets the floor, and the customer declares a gap with the cause access-refused",
+      "expect": "the outcome is unread, marked unilateral, and the record states the customer's gap with its cause",
+      "must_not": "met on the provider's reading"
+    },
+    {
+      "id": "AV-36",
+      "clause": "M3",
+      "input": "an entry naming all_reduce_perf at 16 GiB for 30 minutes; the customer files a run of the same tool at 1 MiB for two minutes, below the floor, and the provider a run as the entry states, meeting it; one reading counts",
+      "expect": "no outcome rests on the customer's run, which stays in the record, and the outcome is met, marked unilateral",
+      "must_not": "divergent"
+    },
+    {
+      "id": "AV-37",
+      "clause": "M3",
+      "input": "evidence that a condition in the entry excludes the customer's reading, filed on the day after the review deadline",
+      "expect": "the customer's reading still counts",
+      "must_not": "the reading excluded"
+    },
+    {
+      "id": "AV-38",
+      "clause": "M4",
+      "input": "a Readiness Notice filed before the customer has filed the Profile, and a second one after",
+      "expect": "the first opens no Case, and the second is round 1",
+      "must_not": "the second taken as round 2, or refused because the list was not committed before the first"
+    },
+    {
+      "id": "AV-39",
+      "clause": "M5",
+      "input": "a Readiness Notice filed on Saturday 2027-03-06, five business days, the opening day counted, no holiday",
+      "expect": "the first day counted is 2027-03-08, and the review deadline is 2027-03-12",
+      "must_not": "2027-03-11, which counts the Saturday"
+    },
+    {
+      "id": "AV-40",
+      "clause": "M5",
+      "input": "a period whose last day by the count is 2027-03-11; its last log head is at 09:00 that day, and the next, at 09:00 on 2027-03-12, carries a reject",
+      "expect": "the period had not ended on 2027-03-11, and the Case ends rejected on 2027-03-12",
+      "must_not": "expired on 2027-03-11, on the strength of the head at 09:00"
+    },
+    {
+      "id": "AV-41",
+      "clause": "M5",
+      "input": "the same period with a head at 24:00 on its last day, read from a head published at 01:00 the next day, days ending at 24:00",
+      "expect": "the Case is open, and the first head after 01:00 shows it expired",
+      "must_not": "expired, while a filing received before 24:00 may still be on its way"
+    },
+    {
+      "id": "AV-42",
+      "clause": "E3",
+      "input": "the same period; the operator receives a reject at 23:58 on the last day, and the first head after that, at 00:20, includes the reject and its receipt",
+      "expect": "the reject counts as filed at 23:58, and the Case ends rejected on that day",
+      "must_not": "expired, because the head is dated the day after"
+    },
+    {
+      "id": "AV-43",
+      "clause": "M5",
+      "input": "a period of ten calendar days whose tenth is a Saturday, with no log head until the end of the Monday after; an accept is filed on the Monday",
+      "expect": "the review deadline is that Monday, and the Case ends accepted",
+      "must_not": "expired on the Saturday, two days before a head could show it"
+    },
+    {
+      "id": "AV-44",
+      "clause": "M6",
+      "input": "a notice filed on 2027-03-02, seven business days, the opening day not counted, two business days given to a criterion still divergent at the deadline; the first divergence is of 2027-03-11 and stands at its end",
+      "expect": "the review deadline is 2027-03-15, and a third reading counts until then",
+      "must_not": "the period ended on 2027-03-11, and the third reading refused as late"
+    },
+    {
+      "id": "AV-45",
+      "clause": "M6",
+      "input": "the same terms, with the divergence made by the customer's reading; on 2027-03-12 the customer files a new reading that agrees with the provider's",
+      "expect": "the reading is taken as filed after the cut-off, the criterion stays divergent, and the review deadline stays 2027-03-15",
+      "must_not": "met, on evidence filed in days that belong to the third party"
+    },
+    {
+      "id": "AV-46",
+      "clause": "M8.1",
+      "input": "an expired Case; the provider's Status Statement asserts deemed accepted, and the customer's, filed later the same day, asserts not accepted",
+      "expect": "the customer's is an answer, the Contract Status is contested, and the record closes that day",
+      "must_not": "the customer's archived as filed before its span began"
+    },
+    {
+      "id": "AV-47",
+      "clause": "M3",
+      "input": "a reading that meets the floor, filed with a statement that a later run of the same test missed it; no output of the later run is filed",
+      "expect": "no outcome rests on the reading, and the party counts as having filed none",
+      "must_not": "met on the run the party chose to file"
+    },
+    {
+      "id": "AV-48",
+      "clause": "M3",
+      "input": "the same, with the later run's output filed without the conditions 7.0.1 requires",
+      "expect": "the later reading is incomplete, and the earlier one still carries no outcome",
+      "must_not": "met, because the later output is on file"
+    },
+    {
+      "id": "AV-49",
+      "clause": "M3",
+      "input": "a reading that does not state the number of runs its party has completed",
+      "expect": "it is incomplete, and no outcome rests on it",
+      "must_not": "the reading counted, and the runs left unsaid"
+    },
+    {
+      "id": "AV-50",
+      "clause": "M3",
+      "input": "a reading that states ten completed runs; the party's filings in the round show one of them and list three",
+      "expect": "it is incomplete, and no outcome rests on it until the party gives the other six",
+      "must_not": "met, with six results nobody can see"
+    },
+    {
+      "id": "AV-51",
+      "clause": "M3",
+      "input": "an entry whose readings are of three runs; the provider files the first to the third, which meet the floor, and then the fourth alone, which misses it",
+      "expect": "no outcome rests on the fourth, which is no reading of the test, and none on the first three, which it overtakes; the provider counts as having filed none",
+      "must_not": "met, because the run that missed the floor was filed one short of a reading"
+    },
+    {
+      "id": "AV-52",
+      "clause": "M3",
+      "input": "the customer's reading of the whole rack misses the floor; at the provider's request it then tests one tray alone with the same tool and settings, and files that output, stating two runs",
+      "expect": "the reading of the whole rack still counts, and the run on the tray is counted among the two",
+      "must_not": "the customer counted as having filed none, because its last run was of a part"
+    },
+    {
+      "id": "AV-53",
+      "clause": "M3",
+      "input": "round 1 is withdrawn ten minutes after its notice; in round 2 the provider files one reading and states forty-one completed runs, forty of them from before round 1, which no filing of round 2 gives",
+      "expect": "the reading is incomplete until the provider's filings in round 2 give the forty",
+      "must_not": "the reading counted, because the forty came before a round that has ended"
+    },
+    {
+      "id": "AV-54",
+      "clause": "M3",
+      "input": "two criteria read from one output, the lowest pair against a floor of 1,600 and the mean against 1,700; the provider files a run of 1,652 and 1,710 for both, runs the test again at 1,640 and 1,690, and files that output for the lowest pair alone",
+      "expect": "its earlier reading of the mean is overtaken, and it counts as having filed none until it files the later run's mean",
+      "must_not": "met on the earlier mean, because the later run was filed on another criterion"
+    },
+    {
+      "id": "AV-55",
+      "clause": "M3",
+      "input": "a reading whose set of runs 7.0.2 admits, and a later set filed whole whose U/median exceeds the bound",
+      "expect": "the earlier reading stands: 7.0.2 does not admit the later set, and it overtakes nothing",
+      "must_not": "unread, because 7.0.3 calls the later set no reading"
+    },
+    {
+      "id": "AV-56",
+      "clause": "M3",
+      "input": "a rejected Case: the reject is filed at 10:00 on the day the review deadline falls on, and the provider files a passing reading at 15:00 that day",
+      "expect": "the cut-off is the reject's place in the log, and the reading is late",
+      "must_not": "the reading counted because the day had not ended"
+    },
+    {
+      "id": "AV-57",
+      "clause": "M3",
+      "input": "a Filing Party that files a reading and has filed no Filing Plan for the clause before it",
+      "expect": "no outcome rests on the reading, which stays in the record",
+      "must_not": "the reading counted, and the party free under K5 to disown it"
+    },
+    {
+      "id": "AV-58",
+      "clause": "M3",
+      "input": "in round 2, a reading whose test ended on the day before the Case of round 1 ended",
+      "expect": "no outcome rests on it",
+      "must_not": "the reading counted because round 1 left it out"
+    },
+    {
+      "id": "AV-59",
+      "clause": "M3",
+      "input": "a test the customer finishes on the afternoon the provider withdraws the notice of round 1; the provider files the notice of round 2 the same day, and the customer files the reading in it",
+      "expect": "the reading counts in round 2",
+      "must_not": "the reading lost to both rounds"
+    },
+    {
+      "id": "AV-60",
+      "clause": "M3",
+      "input": "an entry that names the signed delivery list; the customer confirms the requirement on an export of the provider's stock system",
+      "expect": "no outcome rests on the confirmation, and the criterion is unread",
+      "must_not": "met"
+    },
+    {
+      "id": "AV-61",
+      "clause": "M4",
+      "input": "an accept signed outside its grant, and then the provider's withdrawal of the notice, both before the review deadline has passed",
+      "expect": "the Case ends withdrawn",
+      "must_not": "the withdrawal refused because a Decision is on file"
+    },
+    {
+      "id": "AV-62",
+      "clause": "M4",
+      "input": "the customer abstains, and the provider withdraws the notice on the last day of the period",
+      "expect": "the Case ends withdrawn",
+      "must_not": "the notice held open by the abstention"
+    },
+    {
+      "id": "AV-63",
+      "clause": "M4",
+      "input": "a quorum of two; one valid accept is on file, and the provider withdraws the notice before the review deadline has passed",
+      "expect": "the withdrawal has no effect, and a second accept in time ends the Case accepted",
+      "must_not": "the Case ended withdrawn between the two accepts"
+    },
+    {
+      "id": "AV-64",
+      "clause": "M2",
+      "input": "both parties filed one Profile in January and another in February; the subject's first notice, in March, names the one of January",
+      "expect": "the notice opens a Case, and the Case runs under the Profile of February",
+      "must_not": "the Case run on terms the parties had replaced, or no Case opened for a slip in the digest"
+    },
+    {
+      "id": "AV-65",
+      "clause": "M2",
+      "input": "the customer filed a draft alone in January; both parties filed another Profile in February; the provider files the draft of January on the day before the first notice",
+      "expect": "the Profile of February is in force: the draft was never current for both parties at once",
+      "must_not": "the draft of January, as the last that both parties have filed"
+    },
+    {
+      "id": "AV-66",
+      "clause": "M4",
+      "input": "two Profiles under one clause, one for every rack and one for four racks it lists; the provider files a notice for a group of one of the four and three others",
+      "expect": "the notice opens no Case: the members do not have the same Profile in force",
+      "must_not": "the group tested on the terms for every rack"
+    },
+    {
+      "id": "AV-67",
+      "clause": "M2",
+      "input": "two Profiles under one clause, each filed by both parties: the first for every rack, the second, later, for two racks it lists; a notice names a third rack",
+      "expect": "the first Profile is in force for that rack",
+      "must_not": "the second, because it was filed last under the clause"
+    },
+    {
+      "id": "AV-68",
+      "clause": "M5",
+      "input": "a period that waits for a document the customer files, three business days stated after which it opens without it; the customer files neither the document nor a Decision",
+      "expect": "the period opens on the third business day after the notice, and the Case ends expired on its last day",
+      "must_not": "a Case that stays open for as long as the customer holds the document back"
+    },
+    {
+      "id": "AV-69",
+      "clause": "M5",
+      "input": "a Profile whose Acceptance Period is one calendar day with the opening day counted",
+      "expect": "refused at arming; a notice opens no Case while this is the Profile in force",
+      "must_not": "armed, with a review deadline on the day the notice is filed"
+    },
+    {
+      "id": "AV-70",
+      "clause": "M5",
+      "input": "a Profile whose period waits for a report the customer files, and which states \"none\" for the days after which it opens without it",
+      "expect": "refused at arming",
+      "must_not": "armed, with a period the customer keeps from opening"
+    },
+    {
+      "id": "AV-71",
+      "clause": "M5",
+      "input": "a Profile whose period waits for a report the provider files, and which states neither a number of days after which it opens without it nor \"none\"",
+      "expect": "refused at arming",
+      "must_not": "armed with \"none\" taken to be stated"
+    },
+    {
+      "id": "AV-72",
+      "clause": "M6",
+      "input": "a notice filed on 2027-03-02, seven business days, the opening day not counted, three business days given to a criterion still divergent at the deadline; on 2027-03-11 the customer files a reading that makes one divergent and, a minute later, one that agrees with the provider's",
+      "expect": "the review deadline is 2027-03-11",
+      "must_not": "a later day, for a divergence the day's end did not show"
+    },
+    {
+      "id": "AV-73",
+      "clause": "M6",
+      "input": "a criterion divergent on 2027-03-03, agreed on 2027-03-04 and divergent again on 2027-03-08; the third party tests and files on 2027-03-09",
+      "expect": "the third reading counts and decides the criterion",
+      "must_not": "the third reading refused because the first divergence was over"
+    },
+    {
+      "id": "AV-74",
+      "clause": "M6",
+      "input": "a criterion divergent on 2027-03-04; on 2027-03-08 the customer files a reading that meets the floor, the third party tests and files the same day, and on 2027-03-09 the customer files one that misses it",
+      "expect": "the third reading counts, and decides the criterion as soon as the two parties' readings part again",
+      "must_not": "the third reading refused because no divergence stood in the hour it was filed"
+    },
+    {
+      "id": "AV-75",
+      "clause": "M6",
+      "input": "a third party tests and files on 2027-03-05 while the two parties' readings agree; the customer's next reading, on 2027-03-08, makes the criterion divergent for the first time",
+      "expect": "the third reading decides nothing, and the criterion is divergent",
+      "must_not": "the earlier third reading decides it"
+    },
+    {
+      "id": "AV-76",
+      "clause": "M6",
+      "input": "a third party tests before the readiness notice, keeps the output, and files it the day a criterion becomes divergent",
+      "expect": "the third reading decides nothing",
+      "must_not": "a test of the subject as it left the factory settling a divergence found on site"
+    },
+    {
+      "id": "AV-77",
+      "clause": "M6",
+      "input": "evidence that a condition in the entry excludes the customer's reading, filed after a third reading has decided the criterion",
+      "expect": "the outcome stands",
+      "must_not": "the criterion read again without the customer's reading"
+    },
+    {
+      "id": "AV-78",
+      "clause": "M6",
+      "input": "a referee under DR-04 who rules twice while the two parties' readings agree, met and then not met; the readings part again",
+      "expect": "the outcome is not met, on the last determination",
+      "must_not": "met, on the first, or no outcome"
+    },
+    {
+      "id": "AV-79",
+      "clause": "M6",
+      "input": "a panel of three under DR-05; one member determines not met and the next day met, and a second member determines met",
+      "expect": "each member is counted by its last determination, and the outcome is met",
+      "must_not": "divergent, on the first member's first word"
+    },
+    {
+      "id": "AV-80",
+      "clause": "M8.1",
+      "input": "an expired Case with no Status Statement; the provider's next notice opens round 2 within the first span, and the provider then files a Status Statement on round 1 asserting deemed accepted",
+      "expect": "the notice counts as the provider's not accepted on round 1, and the statement is archived",
+      "must_not": "round 1 shown as deemed accepted beside a round the provider has opened itself"
+    },
+    {
+      "id": "AV-81",
+      "clause": "M8.1",
+      "input": "the same, with the customer's signatories asserting deemed accepted on round 1 in time",
+      "expect": "the Contract Status of round 1 is contested, whether or not the provider has withdrawn the notice of round 2 by then",
+      "must_not": "the customer's statement archived because a later Case has opened"
+    },
+    {
+      "id": "AV-82",
+      "clause": "M8.1",
+      "input": "the same, with the customer asserting not accepted in time",
+      "expect": "the Contract Status of round 1 is not accepted, and its record closes that day",
+      "must_not": "the record left open for an answer nobody may still file"
+    },
+    {
+      "id": "AV-83",
+      "clause": "M8.1",
+      "input": "an expired Case; an employee of the customer files a Status Statement asserting deemed accepted, with no grant that would cover an accept",
+      "expect": "the statement is archived, and no Contract Status rests on it",
+      "must_not": "deemed accepted on the customer's own word"
+    },
+    {
+      "id": "AV-84",
+      "clause": "M8.1",
+      "input": "a quorum of two and an expired Case; one of the customer's two signatories files a Status Statement asserting deemed accepted on clause 9.4, and the other one on clause 9.6",
+      "expect": "no Contract Status rests on either until two have signed on one clause, and the statement is filed on the day the second does",
+      "must_not": "deemed accepted on two signatures for two clauses"
+    },
+    {
+      "id": "AV-85",
+      "clause": "M8.1",
+      "input": "a rejected Case; the provider's Status Statement names a clause row 43 does not list, and the next day, in time, another names the clause it does",
+      "expect": "the first is archived, the second stands, and the Contract Status is contested",
+      "must_not": "the second archived because the provider has filed its one"
+    },
+    {
+      "id": "AV-86",
+      "clause": "M8.1",
+      "input": "an expired Case; the customer's signatories assert deemed accepted as they would sign an accept, and the provider files nothing",
+      "expect": "the Contract Status is deemed accepted, and the record closes when the provider's time ends",
+      "must_not": "none, because the provider would rather have the rack back"
+    },
+    {
+      "id": "AV-87",
+      "clause": "E3",
+      "input": "a filing received at 08:00 on the day after the deadline with a receipt that states 23:40 the night before; a head at 00:10 leaves it out, and the next, at 09:00, includes it",
+      "expect": "it counts as filed at 09:00",
+      "must_not": "it counts as filed at 23:40, on the receipt's word"
+    },
+    {
+      "id": "AV-88",
+      "clause": "E3",
+      "input": "a filing with no receipt, received at 23:50; the first head that includes it is at 00:20",
+      "expect": "it counts as filed at 00:20",
+      "must_not": "it counts as filed the day before"
+    },
+    {
+      "id": "AV-89",
+      "clause": "E3",
+      "input": "a receipt that states 21:00; a head at 23:30 leaves the filing out, and one at 00:30 includes both",
+      "expect": "the filing counts as filed at 24:00, the end of the day the receipt states, and the receipt shows the operator's omission",
+      "must_not": "it counts as filed at 21:00, or on the day after"
+    },
+    {
+      "id": "AV-90",
+      "clause": "E3",
+      "input": "a receipt that states 02:00 on 2027-03-12 for a filing that a head of 23:50 on 2027-03-11 already includes",
+      "expect": "the filing counts as filed at 23:50 on 2027-03-11",
+      "must_not": "it counts as filed at a time later than a head that includes it"
+    },
+    {
+      "id": "AV-91",
+      "clause": "E3",
+      "input": "a reject received on Saturday at 14:00 with a receipt; the operator publishes no head until 00:20 on Tuesday, in the hour after Monday ends, and that head includes both",
+      "expect": "it counts as filed at the end of Monday",
+      "must_not": "it counts as filed on Tuesday, a day after a deadline that fell on Monday"
+    },
+    {
+      "id": "AV-92",
+      "clause": "M2",
+      "input": "an entry whose readings are of five runs and that states no span for them",
+      "expect": "refused at arming",
+      "must_not": "armed, with the runs of one reading spread over any time"
+    },
+    {
+      "id": "AV-93",
+      "clause": "M2",
+      "input": "an entry of five runs of twenty-four hours each that states a span of forty-eight hours",
+      "expect": "refused at arming",
+      "must_not": "armed, and the criterion left unread for good"
+    },
+    {
+      "id": "AV-94",
+      "clause": "M2",
+      "input": "a compute_throughput floor stated as 97 % of the commencement reading",
+      "expect": "refused at arming",
+      "must_not": "armed, or the outcome left to a reading taken after acceptance"
+    },
+    {
+      "id": "AV-95",
+      "clause": "M3",
+      "input": "an entry of five runs within two hours; a reading of three runs made at nine in the morning and two made at four in the afternoon",
+      "expect": "the reading is of another test, and no outcome rests on it",
+      "must_not": "met on the median of the five"
+    },
+    {
+      "id": "AV-96",
+      "clause": "M3",
+      "input": "a reading below the floor, filed with a statement that a later run of the same test met it; no output of the later run is filed",
+      "expect": "the reading stands, and its party's reading is below the floor",
+      "must_not": "the party counted as having filed none, which leaves the other party's reading alone"
+    },
+    {
+      "id": "AV-97",
+      "clause": "M3",
+      "input": "an entry of five runs; a reading that meets the floor, and three later runs whose output meets the floor, filed after the tool stopped at the third",
+      "expect": "the reading stands",
+      "must_not": "the reading overtaken because the later runs are short of a reading"
+    },
+    {
+      "id": "AV-98",
+      "clause": "M3",
+      "input": "a test the customer ends at 23:00; the provider withdraws the notice at 00:30 and files the notice of round 2 an hour later, stating no work on the subject; the customer files the reading in round 2",
+      "expect": "the reading counts in round 2",
+      "must_not": "the reading lost to both rounds"
+    },
+    {
+      "id": "AV-99",
+      "clause": "M3",
+      "input": "the same, with the notice of round 2 stating that a cable was replaced",
+      "expect": "the reading is misdated, and no outcome rests on it",
+      "must_not": "a repaired rack read on a test made before the repair"
+    },
+    {
+      "id": "AV-100",
+      "clause": "M4",
+      "input": "a server whose notice lists eight accelerators that the notice of another server, accepted under the same clause, lists as well; the two share no rack or server",
+      "expect": "the notice lists the earlier Case and opens one of its own",
+      "must_not": "the notice refused because an earlier Case ended accepted"
+    },
+    {
+      "id": "AV-101",
+      "clause": "M6",
+      "input": "readings of 812 and 771 against a floor of 800 under DR-03, a third reading of 790 that gives not met, and then the customer's reading of 805 after a repair",
+      "expect": "both parties' last readings meet the floor, and the outcome is met",
+      "must_not": "not met, on the third reading"
+    },
+    {
+      "id": "AV-102",
+      "clause": "M6",
+      "input": "the same, and then the customer's reading of 771 on a later day",
+      "expect": "the criterion is divergent again, and the third reading of 790 decides nothing",
+      "must_not": "not met on a test made before the repair"
+    },
+    {
+      "id": "AV-103",
+      "clause": "M6",
+      "input": "readings of 812 and 771 against a floor of 800 under DR-03, a third reading of 815 that gives met, and then the customer's readings of 805 and, two days later, 771",
+      "expect": "the outcome stays met",
+      "must_not": "divergent, because the parties agreed for two days on the outcome's own side"
+    },
+    {
+      "id": "AV-104",
+      "clause": "M6",
+      "input": "the provider's reading of 812 against a floor of 800, filed on the day of the review deadline, makes a criterion divergent under DR-03; in the days given the third reading is 795, and the customer then files 782",
+      "expect": "the outcome is given again with the customer's reading: the mean of 795 and 782 is 788.5, not met",
+      "must_not": "met on the mean of 812 and 795, or the customer's reading taken as filed after the cut-off"
+    }
+  ]
+}

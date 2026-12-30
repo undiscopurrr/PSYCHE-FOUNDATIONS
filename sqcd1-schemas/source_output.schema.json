@@ -1,0 +1,57 @@
+{
+  "$id": "urn:psyche:schema:source_output:1.0.0",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "One output of the source the Profile names for a field, read on a Measured Subject. An empty output gives no value.",
+  "properties": {
+    "field": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "output": {
+      "type": "string"
+    },
+    "output_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "party_ref": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "read_at": {
+      "type": "integer"
+    },
+    "report_check": {
+      "description": "For an attestation report: whether it passed the certificate and firmware check of A8.10.",
+      "enum": [
+        "passed",
+        "failed"
+      ]
+    },
+    "report_digest": {
+      "description": "For an attestation report: the report the output was read from.",
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "source": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "subject_id": {
+      "minLength": 1,
+      "type": "string"
+    }
+  },
+  "required": [
+    "field",
+    "output",
+    "output_id",
+    "party_ref",
+    "read_at",
+    "source",
+    "subject_id"
+  ],
+  "title": "Source Output (SQCD-1 A9.5)",
+  "type": "object"
+}

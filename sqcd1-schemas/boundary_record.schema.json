@@ -13,7 +13,8 @@
         "collector-restarted",
         "never-instrumented",
         "scope-excluded",
-        "instrument-failure"
+        "instrument-failure",
+        "access-refused"
       ]
     },
     "claimRef": {
@@ -66,6 +67,7 @@
       "type": "string"
     },
     "subject_ref": {
+      "description": "C3: the subject the gap is against. In a Window's record, the Measured Subject, or one Layer of it as N-01/L6.",
       "type": "string"
     },
     "unilateral": {
@@ -80,16 +82,16 @@
   },
   "required": [
     "br_id",
-    "claimRef",
-    "scope",
-    "subject_ref",
-    "party_ref",
     "cause_code",
-    "materiality",
-    "value_assigned_micro",
-    "unilateral",
+    "claimRef",
     "created_at",
-    "signature"
+    "materiality",
+    "party_ref",
+    "scope",
+    "signature",
+    "subject_ref",
+    "unilateral",
+    "value_assigned_micro"
   ],
   "title": "BoundaryRecord (Cases Spec Annex A.11)",
   "type": "object"

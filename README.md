@@ -18,9 +18,8 @@ The customer's scheduler shows 972 hours of usable capacity, 28 hours during
 which memory bandwidth ran below the contracted floor, and three nodes that
 never matched the contracted SKU at all.
 
-Both parties have logs. Each set of logs is internally consistent. Neither party
-can compel the other to accept its numbers. Six weeks later a number is agreed
-on a call, and nobody writes down how it was reached.
+Both parties have logs. Each set is internally consistent, and the two figures
+differ.
 
 This is the ordinary case, in a market that has grown faster than the
 institutions that would normally govern it. Several neocloud providers offer no
@@ -72,9 +71,7 @@ quoted from a separate commercial registry. The quote names an amount; the
 counterparty's signed decision, or the expiry form the parties chose before
 the window opened, settles it.
 
-For the parties, the six weeks of reconciliation become an artifact both sides
-can independently re-derive, and they argue about *what the shared evidence
-supports* rather than *whose numbers are right*.
+The parties end the month with one record, and either can recompute it.
 
 ## Why it stops before settlement
 
@@ -142,10 +139,10 @@ paper states what a reader can and cannot check independently.
 ## The standard
 
 **[SQCD-1 · Settlement Quality Compute
-Data](SQCD-1-settlement-quality-compute-data.pdf)** · 44 pages · version 1.2
+Data](SQCD-1-settlement-quality-compute-data.pdf)** · 58 pages · version 1.3
 
-Version 1.2 is identified by the SHA-256 digest of that file,
-`6e3a25e0c0bb292c2ec76acca3279cfce9472764bde5a278ab648f0617e14de4`. Its errata
+Version 1.3 is identified by the SHA-256 digest of that file,
+`4be8fefa1857640bc89a6e934b85f0946bd82bb448108940d765eb4da140fae1`. Its errata
 record, published against that digest under L6, is
 [`SQCD-1-errata.md`](SQCD-1-errata.md); L6.3 makes the record part of the
 standard.
@@ -157,6 +154,10 @@ the meter data California's grid operator settles its market on — and it answe
 the same question for compute: what a meter reading has to carry before money
 moves on it.
 
+Section M states a second record: the acceptance of a rack, a server or a group
+made ready for test. It carries each requirement the agreement sets, both sides'
+readings, the customer's decision and the state its case ends in.
+
 A Grade Class names the commodity. It fixes nine dimensions of a compute hour —
 accelerator, intra-node interconnect, inter-node fabric, host, attached storage,
 external network, locality, tenancy, software floor. A rate quoted without one
@@ -166,10 +167,10 @@ can be selling different things while both tell the truth.
 Every Grade Class field carries a verifiability tier: V1 established by the
 customer's own measurement, V2 by a signature from a hardware root of trust, V3
 read through an interface the provider operates, V4 by a signed declaration made
-before the window opens. Where confidential computing is enabled, the
-accelerator model and a separate `isolation_attested` field are V2, and firmware
-floors are V2 wherever the report's measurements check against the
-manufacturer's published reference values. Exclusive possession of a die stays
+before the window opens. The accelerator model and a separate
+`isolation_attested` field are V2 where the contract profile takes them from the
+device's signed attestation report, and firmware floors are V2 wherever the
+report's measurements check against the manufacturer's published reference values. Exclusive possession of a die stays
 V4; A8.10 of the standard states the field assignments, and A8.11 what
 `tenancy` does and does not cover.
 
@@ -184,8 +185,9 @@ much of the month neither party observed, and how much of it exactly one party
 observed.
 
 Silence resolves, and it never resolves to yes. A case whose review deadline
-passes with no counterparty decision expires, and deemed acceptance appears
-nowhere in the standard.
+passes with no counterparty decision expires. Where an agreement deems silence
+acceptance, an Acceptance Record carries that beside the state, as one party's
+signed statement under a clause the agreement lists, and the state stays expired.
 
 The standard refuses to fill seven terms: materiality, the unresolved ceiling,
 the evidence class behind every V4 field, the price of expiry, who bears an
@@ -202,8 +204,8 @@ interval no sample reached, whether two parties running it must reach one
 figure, and a version. ISO/IEC 19086-2 carries no version field, and a metric
 that can change under a fixed name defeats the standard's finality clauses.
 
-Annex 9 publishes the worked month and thirty boundary cases as JSON fixtures
-with a digest manifest, and a counterparty can check an implementation's
+Annex 9 publishes the worked month, thirty-nine boundary cases and one
+hundred and four acceptance cases as JSON fixtures with a digest manifest, and a counterparty can check an implementation's
 conformance claim against them without asking anyone.
 
 Conformance is permanent. A later version never revokes conformance established
@@ -212,20 +214,21 @@ one is tested in year four.
 
 Annex 3 works a month end to end — 69,120 subject-intervals, two filing parties,
 one disputed node — and shows the same samples producing $6,681.60 under one
-declared period function and $33,408.00 under another. Annex 8 lists all
-thirty-seven terms an agreement has to fix, so a defect is an arming-time finding
-rather than a dispute-time discovery.
+declared period function and $33,408.00 under another. It then follows one rack
+through two rounds of acceptance. Annex 8.1 lists all thirty-seven terms an
+agreement has to fix for a month's record, and 8.4 those for an acceptance, so a
+defect is an arming-time finding rather than a dispute-time discovery.
 
 The text is under CC BY-ND 4.0 and the forms, schemas, vectors and registry
 entries under the MIT licence (`LICENSE.md`), so a counterparty can attach the
 standard to an agreement and an implementer can lift the machine-readable parts
 into code.
 
-**[SQCD-1 in brief](SQCD-1-in-brief.pdf)** · 3 pages · version 1.2
+**[SQCD-1 in brief](SQCD-1-in-brief.pdf)** · 3 pages · version 1.3
 
-It gives the record's fields, A to F, one line each, with the layer table, the
-timetable and the seven terms the parties fix, each pointing into the standard
-by clause number. It is an entry document: conformance is to the standard alone,
+It gives fields A to F of the record and each part of Section M in one line, with
+the layer table, the timetable and the seven terms the parties fix, each pointing
+into the standard by clause number. It is an entry document: conformance is to the standard alone,
 and where the two disagree the standard governs.
 
 ## Status
@@ -259,18 +262,18 @@ comprises:
 | File | |
 |---|---|
 | `yang-signed-in-advance.pdf` | the paper |
-| `SQCD-1-settlement-quality-compute-data.pdf` | the standard, version 1.2 |
-| `SQCD-1-errata.md` | the errata record for version 1.2, with the digest it is published against |
-| `SQCD-1-in-brief.pdf` | the entry document, version 1.2 |
+| `SQCD-1-settlement-quality-compute-data.pdf` | the standard, version 1.3 |
+| `SQCD-1-errata.md` | the errata record for version 1.3, with the digest it is published against |
+| `SQCD-1-in-brief.pdf` | the entry document, version 1.3 |
 | `sqcd1-schemas/` | the record schemas Annex 5 names, as the reference implementation runs them, and a digest manifest |
 | `sqcd1-vectors/` | conformance vectors and a digest manifest |
 | `sqcd1-registry/` | the seven canonical period functions Annex 2.1 indexes, as `metric_registry_entry` objects, and a digest manifest |
 | `sqcd1-delivery-record-schedule/` | the Delivery Record Schedule, model text v0.1, and a drawing-condition clause, under CC0 1.0 |
 | `LICENSE.md` | CC BY-ND 4.0 for the standard's text, the brief and the paper; MIT for `sqcd1-schemas/`, `sqcd1-vectors/`, `sqcd1-registry/`, `sqcd1-nvcre-receipt/`, `sqcd1-fleetint-receipt/`, `a10-coordinated-fabrication/` and Annex 1's Filing Plan form; CC0 1.0 for `sqcd1-delivery-record-schedule/` |
 
-Version 1.1 remains here as issued, with its errata record and digest manifests, in
-[`versions/1.1/`](versions/1.1/), and Version 1.0 likewise in
-[`versions/1.0/`](versions/1.0/).
+Version 1.2 remains here as issued, with its errata record and digest manifests, in
+[`versions/1.2/`](versions/1.2/), and Versions 1.1 and 1.0 likewise in
+[`versions/1.1/`](versions/1.1/) and [`versions/1.0/`](versions/1.0/).
 
 Beside the deposit, `sqcd1-nvcre-receipt/` holds a converter under the MIT licence. It reads the
 result bundle NVIDIA's Cluster Readiness Engine writes, applies acceptance terms the parties fixed

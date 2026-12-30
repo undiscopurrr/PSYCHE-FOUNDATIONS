@@ -1,0 +1,69 @@
+{
+  "$id": "urn:psyche:schema:rejection_schedule:1.0.0",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Each Acceptance Criterion a Decision to reject relies on, with its clause, the reading and the filed output behind the reading.",
+  "properties": {
+    "items": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "clause": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "criterion_id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "evidence_receipt_id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "output_digest": {
+            "pattern": "^sha256:[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "reading": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "criterion_id",
+          "clause",
+          "reading",
+          "evidence_receipt_id",
+          "output_digest"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "notice_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "review_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "reviewer_ref": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "schedule_id": {
+      "minLength": 1,
+      "type": "string"
+    }
+  },
+  "required": [
+    "schedule_id",
+    "notice_id",
+    "review_id",
+    "reviewer_ref",
+    "items"
+  ],
+  "title": "Rejection schedule (SQCD-1 M5)",
+  "type": "object"
+}

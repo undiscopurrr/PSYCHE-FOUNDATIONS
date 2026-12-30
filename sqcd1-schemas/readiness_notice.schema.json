@@ -1,0 +1,148 @@
+{
+  "$id": "urn:psyche:schema:readiness_notice:1.0.0",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "The provider's Claim that an Acceptance Subject is ready for test. It opens one Case and carries no verdict and no settlement status.",
+  "properties": {
+    "accelerator_ids": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "clause": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "contract_ref": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "documents": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "digest": {
+            "pattern": "^sha256:[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "name": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "digest"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "earlier_cases": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "by_accelerators": {
+            "const": true,
+            "description": "The earlier Case is listed because its notice names an accelerator of this subject, and is not one of a related subject (SQCD-1 M4)."
+          },
+          "clause": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "contract_ref": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "contract_status": {
+            "enum": [
+              "accepted in writing",
+              "deemed accepted",
+              "not accepted",
+              "contested",
+              "none"
+            ]
+          },
+          "ended_on": {
+            "pattern": "^([0-9]{4}-[0-9]{2}-[0-9]{2})?$",
+            "type": "string"
+          },
+          "notice_id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "profile_digest": {
+            "pattern": "^sha256:[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "state": {
+            "enum": [
+              "accepted",
+              "rejected",
+              "disputed",
+              "expired",
+              "withdrawn",
+              "open"
+            ]
+          }
+        },
+        "required": [
+          "notice_id",
+          "clause",
+          "profile_digest",
+          "ended_on",
+          "state",
+          "contract_status"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "member_ids": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "notice_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "profile_digest": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "provider_ref": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "subject_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "work_done": {
+      "description": "The work done on the subject since an earlier Case ended (SQCD-1 M4).",
+      "minLength": 1,
+      "type": "string"
+    }
+  },
+  "required": [
+    "accelerator_ids",
+    "clause",
+    "contract_ref",
+    "documents",
+    "earlier_cases",
+    "member_ids",
+    "notice_id",
+    "profile_digest",
+    "provider_ref",
+    "subject_id"
+  ],
+  "title": "Readiness Notice (SQCD-1 M4)",
+  "type": "object"
+}

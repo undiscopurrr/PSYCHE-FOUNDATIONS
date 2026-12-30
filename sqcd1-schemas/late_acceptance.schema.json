@@ -1,0 +1,27 @@
+{
+  "$id": "urn:psyche:schema:late_acceptance:1.0.0",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "The counterparty's acceptance of a late first measurement or a correction that conflicts with its own on-time reading.",
+  "properties": {
+    "acceptance_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "filing_digest": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "party_ref": {
+      "minLength": 1,
+      "type": "string"
+    }
+  },
+  "required": [
+    "acceptance_id",
+    "filing_digest",
+    "party_ref"
+  ],
+  "title": "Late Acceptance (SQCD-1 J2)",
+  "type": "object"
+}

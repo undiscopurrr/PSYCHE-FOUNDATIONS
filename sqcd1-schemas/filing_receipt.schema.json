@@ -1,0 +1,22 @@
+{
+  "$id": "urn:psyche:schema:filing_receipt:1.0.0",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "The log operator's receipt for one filing: its digest and the time the operator received it (SQCD-1 E3). It is entered in the log beside the filing, and is itself no filing.",
+  "properties": {
+    "filing_digest": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "received_at": {
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "filing_digest",
+    "received_at"
+  ],
+  "title": "Filing Receipt (SQCD-1 E3)",
+  "type": "object"
+}

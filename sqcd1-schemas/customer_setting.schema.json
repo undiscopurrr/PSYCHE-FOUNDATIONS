@@ -1,0 +1,74 @@
+{
+  "$id": "urn:psyche:schema:customer_setting:1.0.0",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "A value or limit the customer set or asked for on a Measured Subject. Stated by W+2.",
+  "properties": {
+    "accelerator_ids": {
+      "description": "The accelerators it was set on; without them, every one of the Measured Subject.",
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "at_the_providers_request": {
+      "type": "boolean"
+    },
+    "evidence_digest": {
+      "description": "Where the provider files it: the evidence that shows the limit (B7.4).",
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "field": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "interval": {
+      "additionalProperties": false,
+      "properties": {
+        "end": {
+          "type": "integer"
+        },
+        "start": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "end",
+        "start"
+      ],
+      "type": "object"
+    },
+    "party_ref": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "removal_asked_at": {
+      "type": "integer"
+    },
+    "setting_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "subject_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "watts": {
+      "description": "For power_limit: the limit set, in watts. Without it, the statement covers any limit in force.",
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "field",
+    "interval",
+    "party_ref",
+    "setting_id",
+    "subject_id"
+  ],
+  "title": "Customer Setting (SQCD-1 A9.5, B7.4)",
+  "type": "object"
+}

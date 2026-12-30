@@ -1,0 +1,307 @@
+{
+  "$id": "urn:psyche:schema:filing_plan:1.0.0",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "One Filing Party's Plan, G1 to G9, for the Windows it governs.",
+  "properties": {
+    "attestation_topology": {
+      "additionalProperties": {
+        "enum": [
+          "passport",
+          "background-check"
+        ]
+      },
+      "description": "6.0.2: the topology behind each V2 field.",
+      "type": "object"
+    },
+    "audit": {
+      "additionalProperties": false,
+      "description": "G7.",
+      "properties": {
+        "party": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "schedule": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "standard": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "party",
+        "schedule",
+        "standard"
+      ],
+      "type": "object"
+    },
+    "collection": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "contract_ref": {
+      "description": "The agreement whose clauses G1 names (A1).",
+      "minLength": 1,
+      "type": "string"
+    },
+    "effective_from": {
+      "description": "G9: the opening of the first Window this Plan governs.",
+      "type": "integer"
+    },
+    "function": {
+      "description": "G5: the Annex 2 number, or the function in full.",
+      "minLength": 1,
+      "type": "string"
+    },
+    "grade_classes": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "class_id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "fields": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "class_id",
+          "fields"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "layers": {
+      "additionalProperties": {
+        "additionalProperties": false,
+        "properties": {
+          "accuracy": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "clock": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "instrument": {
+            "description": "The instrument itself: two copies of one tool carry two names (D3).",
+            "minLength": 1,
+            "type": "string"
+          },
+          "interval_seconds": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "operator": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "source": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "trust_root": {
+            "description": "D3: the key at which verification of this source's signatures ends.",
+            "minLength": 1,
+            "type": "string"
+          },
+          "upstream": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "interval_seconds"
+        ],
+        "type": "object"
+      },
+      "type": "object"
+    },
+    "minimum_observation": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "modifications": {
+      "description": "G8: every departure from the standard, section by section; an empty list is none.",
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "departure": {
+            "description": "False for an entry the standard requires under G8, such as the status in Annex 6.1 (4.7.1).",
+            "type": "boolean"
+          },
+          "reason": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "section": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "states": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "departure",
+          "reason",
+          "section",
+          "states"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "obligation_clauses": {
+      "description": "G1: the obligations this Plan covers, by A1 reference.",
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "party_ref": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "plan_digest": {
+      "description": "G9: the digest over G1 to G8, which is every field but plan_id, plan_digest and effective_from.",
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "plan_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "procedures": {
+      "additionalProperties": false,
+      "description": "What Annex 7 has the Plan name before a reading: the canonical digest of each set, for MP-07.",
+      "properties": {
+        "MP-04": {
+          "additionalProperties": false,
+          "properties": {
+            "queue_depth": {
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "queue_depth"
+          ],
+          "type": "object"
+        },
+        "MP-05": {
+          "additionalProperties": false,
+          "properties": {
+            "endpoint": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "endpoint"
+          ],
+          "type": "object"
+        },
+        "MP-07": {
+          "additionalProperties": false,
+          "properties": {
+            "decoy_set_digest": {
+              "pattern": "^sha256:[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "landmark_set_digest": {
+              "pattern": "^sha256:[0-9a-f]{64}$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "decoy_set_digest",
+            "landmark_set_digest"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [],
+      "type": "object"
+    },
+    "role": {
+      "enum": [
+        "provider",
+        "customer"
+      ]
+    },
+    "standard": {
+      "additionalProperties": false,
+      "description": "L1: the version that governs this Plan.",
+      "properties": {
+        "digest": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "version": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "version"
+      ],
+      "type": "object"
+    },
+    "withheld": {
+      "description": "K4: each value the agreement withholds, by its commitment and its holder.",
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "digest": {
+            "pattern": "^sha256:[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "held_by": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "term": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "digest",
+          "held_by",
+          "term"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "audit",
+    "collection",
+    "contract_ref",
+    "effective_from",
+    "function",
+    "grade_classes",
+    "layers",
+    "minimum_observation",
+    "modifications",
+    "obligation_clauses",
+    "party_ref",
+    "plan_digest",
+    "plan_id",
+    "role",
+    "standard"
+  ],
+  "title": "Filing Plan (SQCD-1 Section G)",
+  "type": "object"
+}
