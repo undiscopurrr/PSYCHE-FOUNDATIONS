@@ -1,0 +1,106 @@
+Model text · v0.2 · 2026-12-31 · CC0 1.0
+SQCD-1 Delivery Record Schedule
+
+Dedicated to the public domain under CC0 1.0 Universal. Copy it, change it and attach it to any agreement, without asking. Round brackets cite clauses of SQCD-1, Version 1.3; this Schedule cites them by number and reproduces none of their text.
+Model text for counsel to adapt to each transaction. It is a drafting form and not legal advice. Square brackets mark what the parties fill in or choose.
+
+1 · The standard
+1.1  “SQCD-1” means SQCD-1 · Settlement Quality Compute Data, Version 1.3, issued by PSYCHE on 2026-12-30, in the file SQCD-1-settlement-quality-compute-data.pdf whose SHA-256 digest is 4be8fefa1857640bc89a6e934b85f0946bd82bb448108940d765eb4da140fae1, with the errata record published against that digest, and no later version (0.1, L5, L6).
+1.2  Capitalised terms that SQCD-1 defines carry its meanings (Section 3). The Agreement states what each Party owes; SQCD-1 and this Schedule state the form of the record (Section 0).
+
+2 · The record
+2.1  “Delivered GPU Hour” means one hour of one accelerator of the Grade Class in [the Order] (A8), in an interval in which every covered Layer conformed at once (B7.2), counted under the period function the Profile names (A2, Annex 2.1).
+2.2  “Delivery Record” means, for one obligation and one Window, the conforming record (Section 4): each Filing Party’s measurements and declared gaps (B, C), signed (D4) and included in a published log head (E2); the Delivery Claim (F1); each Counterparty Decision (F2) with its grant (F3); and any Divergence Event (H4).
+2.3  Each Party files for every Window, whether or not it disputes anything (H1), under a Filing Plan filed before its first Window (G).
+2.4  The Profile fixes every term Annex 8.1 lists and is committed under one digest before the Window opens (A10). The Parties’ selections are in the Election Sheet.
+2.5  Records are objects under the schemas Annex 5 names, as deposited with Version 1.3 (L8) and identified by their $id; each Delivery Claim names its registry snapshot by digest (Annex 5).
+2.6  “Acceptance Record” means the record Section M states for the acceptance of one [rack / server / group] under [Agreement clause] (M1): the Readiness Notice with the Provider’s readings (M4), each other reading of the Acceptance Criteria (M2, M3), and each Decision with its grant (M5, F2, F3). The Profile for an Acceptance Record fixes the terms Annex 8.4 lists, and the first Readiness Notice on the subject stands for the opening of a Window (M10). Sections 3, 5 and 6 of this Schedule apply to an Acceptance Record too.
+
+3 · Acceptance and the Objection Window
+3.1  “Acceptance” means a Counterparty Decision to accept (F2), signed within a grant filed before it (F3), once the accepts filed reach the quorum of the settlement policy (F2; Annex 8.1 row 25).
+3.2  “Verification” means what the filed evidence supports: a test result, a validation report, a third party’s report, an evaluation output. Verification is evidence in the Delivery Record (B, D2, 4.3). Acceptance is the act of the Party holding the grant (F3).
+3.3  “Objection Window” means, for a monthly Window, the period from the filing of the Delivery Claim to its review deadline (I.1; Annex 8.1 row 23), [W+7 to W+12]; for a credit Claim, one review span after its filing (I.1.4); for an Acceptance Record, the Acceptance Period (M5; Annex 8.4 row 40), to its review deadline, which M6 may move. In it the counterparty may accept, reject, dispute or abstain (F2); on an Acceptance Record the Customer may do so from the filing of the Readiness Notice (M5). A reject or a dispute takes effect when filed; an accept takes effect at quorum (F2, I.1.1).
+3.4  Where the Objection Window closes with no terminal Decision, the SQCD-1 State of the Case is expired (I.1.1), its consequence is the Annex 2.4 form in the Election Sheet, and Section 5 of this Schedule applies.
+3.5  A Divergence above the materiality threshold is carried to one quantity by the Annex 2.7 form in the Election Sheet (H4), and a divergent criterion of an Acceptance Record to an outcome by the form in row 41 (M6).
+
+4 · Finality
+4.1  “Correction Window” means the period from the review deadline, or from an earlier Decision to dispute (I.1.2), to W+30, in which either Party may file corrected measurements (I.1, J2). A difference a correction establishes is claimed as a credit Claim (I.1.4).
+4.2  “Quantity Finality” is W+45. After that day no measurement is filed or amended for the Window (I.1, J3).
+4.3  “Money Finality” is W+90. From that day the Period Figure and the amount owed for the Window are final between the Parties (I.1).
+4.4  Days are business days after the close of the Window, on the calendar in the Election Sheet, which states the hour and time zone at which each day ends (I.1; Annex 8.1 row 26).
+4.5  Each Party retains its filed record and the samples under it for [thirty-six or more] months after Money Finality (K1) or, for an Acceptance Record, after the day it closed (M10).
+
+5 · Two statuses
+5.1  A Delivery Record or an Acceptance Record that has reached a terminal state carries two status fields, shown side by side wherever the record is shown: (a) the SQCD-1 State, one of accepted, rejected, disputed, expired or withdrawn (F2, I.1.1, M7, Annex 5); and (b) the Contract Status, one of the values of Annex 2.9, or none (M8.2). Section M gives an Acceptance Record its Contract Status (M8); this Schedule gives a Delivery Record one by the same rules, with the entries in rows 43 and 44.
+5.2  Accepted, rejected and disputed come from a Decision (F2). Expired comes from the close of the Objection Window with no terminal Decision (I.1.1). Withdrawn is a credit Claim its claimant withdrew (I.1.4) or a Readiness Notice the Provider withdrew (M4).
+5.3  The Contract Status states the effect of the Agreement: accepted in writing on an accepted Case, contested on a disputed one, not accepted on a rejected one (M8.2). One Status Statement, signed (D4) and included in a log head (E2), is open to each Party on an expired Case and to the Provider alone on a rejected one. The statement asserts deemed accepted under a clause listed in row 43 or, on an expired Case, not accepted, and lists the facts behind it, each beside the filing that shows it or marked as shown by none (M8.1).
+5.4  The first Status Statement falls within the first span in row 44, the other Party’s within the same span or, if later, the second (M8.1). Where the two differ, or the Provider files one on a rejected Case, the Contract Status reads contested (M8.2), every statement stays in the record, and [dispute clause] applies.
+5.5  A person shown the State is also shown the Contract Status, the last log head read, the record’s standing, open or closed, and any later Case M8 names (M8, M8.3). The Agreement’s terms on deemed acceptance, waiver and payment apply as written.
+
+6 · Reliance and disputes
+6.1  In a dispute about the quantity delivered in a Window, the Delivery Record [prevails over any other record of that quantity / is prima facie evidence of that quantity]. What is owed on that quantity is the remedy schedule’s quote (A7) as the Decision settles it or, where none is filed, as the Annex 2.4 form in the Election Sheet states (F2, I.1.1). In a dispute about whether or when a subject was accepted, its Acceptance Records [prevail over any other record / are prima facie evidence].
+6.2  A Party may give a Financing Party access to Delivery Records under an access grant naming the grantee, the Windows, the duration and whether later filings reach the grantee (K3); the same grant may name Acceptance Records (M10). The grantee relies on a signed and included filing as K5 provides.
+6.3  [A named officer of each Party delivers the Period Attestation at Q+10 for each quarter (I.2).]
+
+7 · Application
+7.1  This Schedule applies to Windows opening on or after [date] under [Orders] signed on or after [Effective Date]. Earlier Orders continue on their own terms.
+7.2  A later version of SQCD-1 applies between the Parties only by their joint adoption, and only to Windows not yet opened (L3, L4, L7).
+
+Part A · Acceptance Record
+Subject: [rack / server / group], by [serial number / identifier] (M1). Acceptance Criteria: [the test specifications], each with the five particulars of M2. Readiness Notice: [the ready-for-test notice], with the Provider’s readings and [the validation report] (M4). Customer readings: each criterion the Profile gives the Customer to read (M2, M3). Acceptance Period: [n] [business / calendar] days from [the notice / the document in row 40] under [Agreement clause] (M5). Named and unnamed: every criterion not met or divergent, with its presence in or absence from the Customer’s rejection schedule (M5). Outcome: the two statuses under Section 5 of this Schedule, and the date fees start under [Agreement clause].
+
+Part B · Monthly service and credit record
+Window: [calendar month] (A3). Timetable: I.1, with the review deadline in the Election Sheet. Outcome for each Window: each Party’s Period Figure, the Divergence, the credit each figure quotes under the remedy schedule (A7, 4.6), each Decision, and the Quantity Finality and Money Finality dates.
+
+Part C · Financing evidence snapshot
+As of [date], under an access grant (K3): for each Acceptance Subject, the two statuses, the time and the signer or the event the state derives from, the record’s standing, open or closed, and any later Case (M8); for each Window, the fee, both Period Figures, the credit, each Decision, the SQCD-1 State and the three dates in Section 4 of this Schedule. [It may accompany an acknowledgement under [Agreement clause].]
+
+Election Sheet · Annex 8.1, rows 1 to 37, each fixed before the first Window (Annex 8.1)
+  1 · Obligation reference (A1): [clause]
+  2 · Period function (A2): [F-01 to F-07]
+  3 · Window, offset, sample interval, edges (A3): [ ]
+  4 · Exclusions and their evidence (A4): [ ]
+  5 · Tolerance and threshold (A5): [ ]
+  6 · Materiality (A6): [MT-01 to MT-05; parameter]
+  7 · Unresolved ceiling (A6): [UC-01 to UC-04; parameter]
+  8 · Remedy schedule (A7): [held by; digest]
+  9 · Grade Class; source per field (A8, A9.5): [Annex 4 or declared; source and outputs, or none]
+  10 · Evidence class per V4 field (A8.11): [ ]
+  11 · Substitution; classes admitted (A9.2, A9.4): [SB-01 to SB-05; classes]
+  12 · Standard digest (A10): [sha256: ]
+  13 · Measured Subject (B3): [ ]
+  14 · Covered Layers (B7.1): [L1 to L7]
+  15 · Customer-side minimum (B8.2): [ ]
+  16 · V1 cadence (B8.5): [ ]
+  17 · Expiry pricing (I.1.1): [EX-01 to EX-04]
+  18 · Evidence-fault allocation (J1): [EF-02 to EF-07]
+  19 · Divergence resolution (H4): [DR-01 to DR-06; parameters]
+  20 · Conformity near a limit (7.0.2.1): [Annex 2.8 form]
+  21 · Fields the Profile adds (A8.10.2): [die identity / coarse geographic position] or none
+  22 · Attestation topology per V2 field (6.0.2): [ ]
+  23 · Review deadline (I.1): [ ]
+  24 · Recomputation passes (I.1.3): [ ] or one
+  25 · Quorum (F2): [ ]
+  26 · Calendar, hour, time zone (I.1): [ ]
+  27 · Grants and their limits (F3): [ ]
+  28 · Log operator, head frequency, gossip (E2, E3, K2): [ ]
+  29 · Value at risk; claimant (F1): [ ]
+  30 · Measurement window counts (7.0.4): [ ]
+  31 · Retention (K1): [36 months or more]
+  32 · Declared departures (G8): [ ] or none
+  33 · Materiality with period function (2.2.1): [ ]
+  34 · One evidence-fault form (J1): [ ]
+  35 · Credit Claim review span (I.1.4): [ ]
+  36 · Materiality reference Party (A6): [provider / customer]
+  37 · Withheld values (K4): [salted digest; holder] or none
+
+Election Sheet · Acceptance Record · Annex 8.4, each fixed before the subject’s first Readiness Notice (M10)
+From Annex 8.1: rows 1, 12 and 29, own entries, row 29 for each subject alone; row 17, [EX-01 / EX-04]; rows 9, 10, 20 to 22, 25 to 28, 31, 32 and 37, [as above / own entries], row 9 without the A9.5 part and row 20 for tests that are Annex 7 procedures.
+  38 · Acceptance Subject (M1, M2): [rack / server / group; identifiers]
+  39 · Acceptance Criteria (M2): [each with its five particulars]
+  40 · Acceptance Period (M5): [days, business or calendar; opening day counted or not; document waited for, its filer and the longest wait, or none]
+  41 · Divergent criterion (M6, 2.7.3): [DR-01, DR-03 to DR-06; third party; basis of payment]
+  42 · Days for a criterion still divergent (M6): [ ] or none
+  43 · Deemed-acceptance clauses (M8.1): [Agreement clause] or none
+  44 · Status Statement spans (M8.1): [first; second; business days]
+SQCD-1, Version 1.3, is published at psyche-0.com/sqcd-1.html.

@@ -268,7 +268,7 @@ comprises:
 | `sqcd1-schemas/` | the record schemas Annex 5 names, as the reference implementation runs them, and a digest manifest |
 | `sqcd1-vectors/` | conformance vectors and a digest manifest |
 | `sqcd1-registry/` | the seven canonical period functions Annex 2.1 indexes, as `metric_registry_entry` objects, and a digest manifest |
-| `sqcd1-delivery-record-schedule/` | the Delivery Record Schedule, model text v0.1, and a drawing-condition clause, under CC0 1.0 |
+| `sqcd1-delivery-record-schedule/` | the Delivery Record Schedule, model text v0.2, and a drawing-condition clause, under CC0 1.0 |
 | `LICENSE.md` | CC BY-ND 4.0 for the standard's text, the brief and the paper; MIT for `sqcd1-schemas/`, `sqcd1-vectors/`, `sqcd1-registry/`, `sqcd1-nvcre-receipt/`, `sqcd1-fleetint-receipt/`, `a10-coordinated-fabrication/` and Annex 1's Filing Plan form; CC0 1.0 for `sqcd1-delivery-record-schedule/` |
 
 Version 1.2 remains here as issued, with its errata record and digest manifests, in
