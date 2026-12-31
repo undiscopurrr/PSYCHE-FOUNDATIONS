@@ -47,8 +47,11 @@ private for now, so a reader rebuilds the filings here and takes the results fro
 `claim-supported` says that this evidence supports this claim under this standard. It is no warranty of the
 physical fact.
 
-Under a live contract, world B leaves two named signers on a false day. SQCD-1 K5 bars a filing party from
-relying on a contrary fact against a third party that relied on its signed filing under an access grant,
-unless that third party had notice.
+Under a live contract, world B leaves two named signers on a false day. SQCD-1 Version 1.3, K5, bars a
+filing party from relying on a contrary fact against a third party that relied on its signed filing under an
+access grant. The bar lifts where the filing party shows that the third party, when it relied, had received
+the filing party's correction, or had notice of a non-conformity caused by a person other than the filing
+party and anyone acting for it. K6 states the general case of world B: where every party with a reading signs
+the same false one, nothing in the record contradicts it.
 
 MIT licence (`LICENSE`).
